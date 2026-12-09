@@ -1,79 +1,94 @@
-/* character.css — 캐릭터 개인 페이지 */
-.cp-hero { position: relative; overflow: hidden; padding: 56px 0 64px; margin-top: calc(var(--header-h) * -1); padding-top: calc(var(--header-h) + 48px); }
-.cp-bg { position: absolute; inset: 0; z-index: -2; }
-.cp-bg .ph { height: 100%; opacity: .4; }
-.cp-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background:
-  linear-gradient(90deg, rgba(7,11,24,.94), rgba(7,11,24,.6) 60%, rgba(7,11,24,.85)),
-  linear-gradient(180deg, transparent 70%, var(--bg)),
-  radial-gradient(50% 60% at 78% 50%, color-mix(in srgb, var(--c) 20%, transparent), transparent); }
-.cp-inner { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
-.crumb { font-family: var(--font-d); font-size: 11px; letter-spacing: .22em; color: var(--muted); margin-bottom: 20px; }
-.crumb a:hover { color: var(--text); } .crumb b { color: var(--c); font-weight: 600; }
-.cp-no { font-family: var(--font-d); letter-spacing: .3em; font-size: 12px; color: var(--c); }
-.cp-en { font-family: var(--font-d); font-weight: 700; font-size: clamp(44px, 8vw, 96px); letter-spacing: .1em; line-height: 1; margin: 10px 0 4px; }
-.cp-name { font-size: 28px; font-weight: 700; }
-.cp-title { color: var(--muted); font-size: 14px; margin: 4px 0 18px; }
-.cp-meta { display: flex; gap: 16px; align-items: center; margin-bottom: 18px; }
-.cp-sum { color: #c3ccee; max-width: 560px; margin: 20px 0 24px; }
-.cp-art { position: relative; justify-self: center; width: min(100%, 440px); height: min(72vh, 660px); }
-.cp-art .ph.cutout { height: 100%; }
-.cp-art button { display: block; width: 100%; height: 100%; cursor: zoom-in; }
-.cp-art::before { content: ''; position: absolute; left: 50%; top: 50%; width: 92%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--c) 40%, transparent); animation: spin 70s linear infinite; z-index: -1; }
-.cp-art .zoom { position: absolute; right: 10px; bottom: 10px; z-index: 5; font-family: var(--font-d); font-size: 10px; letter-spacing: .2em; padding: 4px 10px; background: rgba(7,11,24,.8); border: 1px solid var(--line-strong); }
+/* ==========================================================================
+   C0SM0S — character.css  (character.html?id=...)
+   캐릭터 개인 페이지
+   ========================================================================== */
 
-.anchor-nav { position: sticky; top: var(--header-h); z-index: 30; background: rgba(7,11,24,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.anchor-nav .container { display: flex; gap: 4px; overflow-x: auto; }
-.anchor-nav a { flex: none; font-family: var(--font-d); font-size: 12px; letter-spacing: .2em; padding: 14px 16px; color: var(--muted); border-bottom: 2px solid transparent; }
-.anchor-nav a:hover, .anchor-nav a.on { color: var(--text); border-color: var(--c); }
+.cp { --accent: var(--magenta); }
 
-.cp-sec { padding-top: 72px; scroll-margin-top: 110px; }
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
-.list-dot li { position: relative; padding: 8px 0 8px 22px; border-bottom: 1px solid var(--line); color: #c3ccee; font-size: 14px; }
-.list-dot li::before { content: ''; position: absolute; left: 4px; top: 18px; width: 6px; height: 6px; background: var(--c); transform: rotate(45deg); }
+/* 상단 히어로 */
+.cp-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.cp-hero__key { position: absolute; inset: 0; opacity: 0.5; }
+.cp-hero__key .img { position: absolute; inset: 0; }
+.cp-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--void) 10%, rgba(5, 6, 15, 0.55) 55%, rgba(5, 6, 15, 0.2)), linear-gradient(180deg, transparent 60%, var(--void)); z-index: 1; }
+.cp-hero__in { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(16px, 4vw, 56px); align-items: end; min-height: min(86vh, 760px); padding-top: clamp(32px, 5vw, 64px); }
+.cp-hero__txt { padding-bottom: clamp(36px, 5vw, 64px); align-self: center; }
+.cp-back { display: flex; width: max-content; align-items: center; gap: 10px; font-family: var(--f-display); letter-spacing: 0.16em; font-size: 14px; color: var(--ice-2); margin-bottom: 26px; }
+.cp-back:hover { color: var(--ice); }
+.cp-back svg { width: 14px; height: 14px; }
+.cp-guild { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-display); letter-spacing: 0.22em; font-weight: 600; font-size: 15px; color: var(--accent); }
+.cp-guild .glyph { width: 24px; height: 24px; }
+.cp-en { font-family: var(--f-display); font-weight: 700; font-style: italic; text-transform: uppercase; font-size: clamp(64px, 11vw, 164px); line-height: 0.86; letter-spacing: 0.01em; margin-top: 12px; }
+.cp-name { font-size: clamp(22px, 2.6vw, 32px); font-weight: 700; margin-top: 10px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.cp-quote { font-family: var(--f-serif); font-size: clamp(17px, 2vw, 24px); line-height: 1.7; margin: 24px 0 18px; padding-left: 18px; border-left: 2px solid var(--accent); max-width: 24em; }
+.cp-hero__stand { position: relative; align-self: end; height: min(82vh, 740px); }
+.cp-hero__stand .img { position: absolute; inset: 0; background: transparent; }
+.cp-hero__stand .ring { position: absolute; left: -20%; right: -20%; bottom: 18%; height: 34%; border: 1px solid var(--line-strong); border-radius: 50%; transform: rotate(-12deg); }
+.cp-hero__stand .ring::after { content: ''; position: absolute; left: 14%; top: 12%; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+@media (max-width: 860px) { .cp-hero__in { grid-template-columns: 1fr; min-height: 0; } .cp-hero__stand { height: 62vh; order: -1; margin-top: 10px; } .cp-hero::after { background: linear-gradient(180deg, rgba(5, 6, 15, 0.4), var(--void) 85%); } }
 
-.trait-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-.trait { padding: 20px 22px; }
-.trait h4 { font-size: 16px; color: var(--text); margin-bottom: 6px; }
-.trait h4::before { content: attr(data-n); font-family: var(--font-d); color: var(--c); font-size: 12px; letter-spacing: .18em; margin-right: 10px; }
-.trait p { font-size: 13.5px; color: #aab5dc; }
-.hint-box { margin-top: 20px; padding: 18px 22px; border-left: 2px solid var(--magenta); background: rgba(255,79,168,.06); color: #e7c1d6; font-size: 14px; }
+/* 본문 */
+.cp-body { display: grid; grid-template-columns: 340px 1fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
+.cp-side { position: sticky; top: calc(var(--header-h) + 24px); display: grid; gap: 20px; }
+.cp-side h2, .cp-main h2 { font-family: var(--f-display); font-style: italic; font-weight: 700; font-size: 32px; letter-spacing: 0.06em; line-height: 1; }
+.cp-side h2 { margin-bottom: 4px; }
+.cp-main { display: grid; gap: clamp(36px, 5vw, 60px); min-width: 0; }
+.cp-block h2 { margin-bottom: 16px; display: flex; align-items: center; gap: 14px; }
+.cp-block h2::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.cp-block p { color: var(--ice-2); max-width: 42em; }
+.cp-list { display: grid; gap: 10px; }
+.cp-list li { position: relative; padding-left: 18px; color: var(--ice-2); font-size: 15px; }
+.cp-list li::before { content: ''; position: absolute; left: 0; top: 0.85em; width: 8px; height: 1px; background: var(--accent); }
+.cp-habit { margin-top: 14px; padding: 14px 18px; border: 1px solid var(--line); background: rgba(14, 19, 48, 0.5); font-size: 14px; color: var(--ice-2); }
+.cp-habit b { display: block; font-family: var(--f-display); letter-spacing: 0.2em; font-size: 12px; color: var(--accent); margin-bottom: 4px; }
+.cp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cp-two > div { border: 1px solid var(--line); padding: 18px 20px; background: rgba(14, 19, 48, 0.4); }
+.cp-two h3 { font-family: var(--f-display); letter-spacing: 0.2em; font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+.cp-two .like h3 { color: var(--sun); }
+.cp-two .dislike h3 { color: var(--frost); }
+.cp-two li { font-size: 14px; color: var(--ice-2); padding: 3px 0; }
 
-.ability { padding: 28px 30px; }
-.ability h3 { font-size: 22px; margin: 4px 0 8px; }
-.ability .pts { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.cp-note { border: 1px dashed var(--sun); padding: 16px 20px; font-size: 14px; color: var(--ice-2); background: rgba(255, 210, 63, 0.05); }
+.cp-note b { display: inline-block; font-family: var(--f-display); letter-spacing: 0.2em; color: var(--sun); font-size: 13px; margin-right: 8px; }
 
-.expr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
-.expr { border: 1px solid var(--line); position: relative; overflow: hidden; display: block; width: 100%; }
-.expr .ph { aspect-ratio: 1/1; }
-.expr .ph img { transition: transform .5s var(--ease); } .expr:hover img { transform: scale(1.07); }
-.expr span.lb { position: absolute; left: 0; bottom: 0; right: 0; z-index: 4; padding: 18px 10px 8px; font-family: var(--font-d); font-size: 11px; letter-spacing: .18em; background: linear-gradient(transparent, rgba(7,11,24,.9)); }
+.cp-draft { border: 1px solid var(--line-strong); padding: 22px 24px; background: repeating-linear-gradient(135deg, rgba(176, 190, 255, 0.07) 0 8px, transparent 8px 16px), rgba(14, 19, 48, 0.5); }
+.cp-draft b { font-family: var(--f-display); letter-spacing: 0.2em; color: var(--sun); font-size: 14px; }
+.cp-draft p { margin-top: 8px; font-size: 14px; }
+.cp-bars { display: grid; gap: 8px; margin-top: 16px; }
+.cp-bars .cls { width: 100%; max-width: 360px; justify-content: space-between; }
 
-.quote { padding: 22px 28px; border-left: 2px solid var(--c); background: var(--surface); font-size: 16px; line-height: 1.8; margin-bottom: 14px; }
-.quote::before { content: '“'; font-family: var(--font-d); font-size: 32px; color: var(--c); margin-right: 6px; vertical-align: -10px; }
+/* 표정 */
+.expr { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.expr figure { position: relative; border: 1px solid var(--line); background: var(--panel); overflow: hidden; }
+.expr .img { --ratio: 4/3; }
+.expr figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 8px 6px; font-size: 12px; text-align: center; color: var(--ice); background: linear-gradient(transparent, rgba(5, 6, 15, 0.9)); }
+@media (max-width: 860px) { .expr { grid-template-columns: repeat(3, 1fr); } }
 
-.rel-list { display: grid; gap: 12px; }
-.rel { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: center; padding: 12px 16px 12px 12px; }
-.rel .ph { aspect-ratio: 1/1; }
-.rel b { font-size: 16px; } .rel .gtag { margin-left: 8px; }
-.rel p { font-size: 13px; color: #aab5dc; margin-top: 2px; }
+/* 일러스트 */
+.il { columns: 3; column-gap: 10px; }
+.il button { position: relative; display: block; width: 100%; margin-bottom: 10px; break-inside: avoid; border: 1px solid var(--line); overflow: hidden; transition: border-color 0.3s; }
+.il button:hover { border-color: var(--accent); }
+.il button .img { transition: transform 0.9s var(--ease); }
+.il button:hover .img { transform: scale(1.04); }
+.il button .t { position: absolute; left: 10px; bottom: 8px; z-index: 2; font-family: var(--f-display); letter-spacing: 0.14em; font-size: 13px; text-shadow: 0 1px 8px #000; }
+@media (max-width: 700px) { .il { columns: 2; } }
 
-.secret { text-align: center; padding: 36px 20px; border: 1px dashed var(--magenta); background: repeating-linear-gradient(135deg, transparent 0 12px, rgba(255,79,168,.05) 12px 24px); }
-.secret .lock { font-family: var(--font-d); letter-spacing: .4em; color: var(--magenta); font-size: 13px; }
-.secret .num { font-family: var(--font-d); font-size: 56px; font-weight: 700; line-height: 1.1; }
-.secret p { color: var(--muted); font-size: 13px; }
+@media (max-width: 960px) { .cp-body { grid-template-columns: 1fr; } .cp-side { position: static; } .cp-two { grid-template-columns: 1fr; } }
 
-.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 88px; }
-.pager a { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; padding: 12px 18px 12px 12px; }
-.pager a.next { grid-template-columns: 1fr 64px; text-align: right; }
-.pager .ph { aspect-ratio: 1/1; }
-.pager small { display: block; font-family: var(--font-d); font-size: 10px; letter-spacing: .26em; color: var(--muted); }
-.pager b { font-size: 17px; }
-.pager .end { color: var(--muted); font-family: var(--font-d); font-size: 12px; letter-spacing: .2em; display: grid; place-items: center; border: 1px dashed var(--line); }
+/* 같은 길드 / 이전·다음 */
+.mates { margin-top: clamp(56px, 8vw, 96px); }
+.pager { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); margin-top: clamp(56px, 8vw, 96px); }
+.pager a { display: grid; gap: 4px; padding: 30px var(--gutter); transition: background 0.25s; }
+.pager a:hover { background: rgba(176, 190, 255, 0.05); }
+.pager a + a { border-left: 1px solid var(--line); text-align: right; }
+.pager small { font-family: var(--f-display); letter-spacing: 0.24em; color: var(--ice-3); font-size: 13px; }
+.pager b { font-family: var(--f-display); font-style: italic; font-weight: 700; font-size: clamp(30px, 5vw, 56px); line-height: 1; letter-spacing: 0.03em; text-transform: uppercase; }
+.pager span { font-size: 14px; color: var(--ice-2); }
 
-@media (max-width: 860px) {
-  .cp-inner { grid-template-columns: 1fr; gap: 32px; }
-  .cp-art { order: -1; width: min(80%, 340px); height: 58vh; }
-  .two-col { grid-template-columns: 1fr; }
-  .pager { grid-template-columns: 1fr; }
-}
-.kv dd { font-size: 14px; }
+/* 같은 길드 캐릭터 */
+.mates__head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.mates__head h2 { font-family: var(--f-display); font-style: italic; font-weight: 700; font-size: clamp(32px, 4.4vw, 52px); letter-spacing: 0.04em; line-height: 1; }
+.mates__head a { font-family: var(--f-display); letter-spacing: 0.14em; color: var(--ice-2); border-bottom: 1px solid var(--line-strong); padding-bottom: 4px; }
+.mates__head a:hover { color: var(--ice); }
+.mates__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.mates__grid .char-card { --accent: inherit; }
+@media (max-width: 900px) { .mates__grid { grid-template-columns: repeat(2, 1fr); } }

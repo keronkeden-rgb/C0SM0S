@@ -1,177 +1,209 @@
-/* =========================================================
-   C0SM0S — 공통 스크립트
-   헤더/푸터 주입, 별 배경, 이미지 플레이스홀더, 라이트박스, 공통 카드
-   ========================================================= */
+/* ==========================================================================
+   C0SM0S — common.js
+   모든 페이지에서 쓰는 공통 기능
+   - 헤더/푸터 주입, 이미지 자리표시, 카드 템플릿, 스크롤 등장, 헬퍼
+   - 전역: window.UI
+   ========================================================================== */
 (function () {
-  const SV = window.SV;
+  'use strict';
 
-  /* ---------- 유틸 ---------- */
-  SV.esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-  SV.pad = n => String(n).padStart(2, '0');
-  SV.guild = id => SV.guilds.find(g => g.id === id);
-  SV.char = id => SV.characters.find(c => c.id === id);
-  SV.qs = (s, r) => (r || document).querySelector(s);
-  SV.qsa = (s, r) => Array.from((r || document).querySelectorAll(s));
-  SV.param = k => new URLSearchParams(location.search).get(k);
+  const D = window.C0SM0S;
+  const CFG = D.config;
 
-  /* ---------- 이미지 경로 (이미지는 있다고 가정) ---------- */
-  // ★ 임시 테스트 이미지. 실제 전신 일러스트를 넣을 때는 이 줄을 지우거나 ''(빈 문자열)로 바꾸세요.
-  SV.testFull = 'https://throneofthegods.neocities.org/splash/backNo/Riyo.png';
+  /* ---------- 작은 헬퍼 ---------- */
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const esc = (s) =>
+    String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const param = (name) => new URLSearchParams(location.search).get(name);
 
-  SV.p = {
-    kv: 'assets/img/main/kv.webp',
-    guildCover: id => `assets/img/guilds/${id}/cover.webp`,
-    guildEmblem: id => `assets/img/guilds/${id}/emblem.webp`,
-    portrait: id => `assets/img/characters/${id}/portrait.webp`, // 3:4 썸네일
-    // 전신 일러스트 = 배경 투명 PNG/WEBP 전제. 임시 테스트 이미지가 켜져 있으면 모든 캐릭터에 그 이미지를 씁니다.
-    full: id => SV.testFull || `assets/img/characters/${id}/full.webp`,
-    banner: id => `assets/img/characters/${id}/banner.webp`,     // 16:9 배너
-    expr: (id, k) => `assets/img/characters/${id}/expr_${k}.webp`
+  const guildOf = (id) => D.guilds.find((g) => g.id === id);
+  const charOf = (id) => D.characters.find((c) => c.id === id);
+  const accentOf = (c) => (guildOf(c.guild) || {}).accent || 'magenta';
+
+  /* ---------- 아이콘 ---------- */
+  const ICON = {
+    left: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2 4 8l6 6"/></svg>',
+    right: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 2 6 6-6 6"/></svg>',
+    up: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m2 10 6-6 6 6"/></svg>',
+    down: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m2 6 6 6 6-6"/></svg>',
+    close: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3l10 10M13 3 3 13"/></svg>',
+    star: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M16 3l2.6 10.4L29 16l-10.4 2.6L16 29l-2.6-10.4L3 16l10.4-2.6z"/></svg>',
   };
 
-  /* ---------- 이미지 + 플레이스홀더 ----------
-     이미지가 없으면 그라데이션 + 라벨이 보이고, 있으면 이미지가 덮습니다. */
-  SV.ph = function (src, label, o) {
-    o = o || {};
-    const style = o.ar ? ` style="aspect-ratio:${o.ar}"` : '';
-    const c = o.guild ? ` data-guild="${o.guild}"` : '';
-    return `<span class="ph ${o.cls || ''}"${c}${style} data-label="${SV.esc(label)}">` +
-      `<img src="${SV.esc(src)}" alt="${SV.esc(o.alt || label)}" loading="${o.eager ? 'eager' : 'lazy'}" ` +
-      `onload="this.parentNode.classList.add('is-loaded')" onerror="this.classList.add('is-missing')"></span>`;
-  };
+  /* 길드 글리프: 이미지 파일 없이도 쓸 수 있는 SVG 심볼 */
+  function glyph(guildId, cls = '') {
+    const body = {
+      eclipse:
+        '<circle cx="16" cy="16" r="6" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="11"/><path d="M16 1.5v4M16 26.5v4M1.5 16h4M26.5 16h4"/>',
+      spica:
+        '<path d="M16 2l3 11 11 3-11 3-3 11-3-11L2 16l11-3z"/><circle cx="16" cy="16" r="1.6" fill="currentColor" stroke="none"/>',
+      mabon:
+        '<circle cx="16" cy="16" r="11"/><path d="M16 5v22M5 16h22"/><circle cx="16" cy="16" r="3" fill="currentColor" stroke="none"/>',
+    }[guildId] || '<circle cx="16" cy="16" r="10"/>';
+    return `<svg class="glyph ${cls}" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  }
 
-  /* ---------- 공통 카드 ---------- */
-  SV.rankBadge = r => `<span class="rank" data-rank="${SV.esc(r)}">${SV.esc(r)}</span>`;
-  SV.guildTag = id => {
-    const g = SV.guild(id);
-    return `<span class="gtag" data-guild="${id}"><i></i>${g.en}</span>`;
-  };
-  SV.charCard = function (c, href) {
-    return `<a class="char-card" data-guild="${c.guild}" href="${href || 'character.html?id=' + c.id}">
-      <div class="cc-img">${SV.ph(SV.p.portrait(c.id), c.en, { ar: '3/4', guild: c.guild })}
-        <span class="cc-no">No.${SV.pad(c.no)}</span>${SV.rankBadge(c.rank)}</div>
-      <div class="cc-body"><div class="cc-en">${c.en}</div><div class="cc-name">${c.name}</div>
-        <div class="cc-meta">${SV.guildTag(c.guild)}</div></div></a>`;
-  };
-  SV.slotCard = (label) => `<div class="char-card slot"><div class="cc-img"><div class="slot-in"><span class="slot-plus">+</span><span>${label || 'SIGNAL WAITING'}</span></div></div>
-      <div class="cc-body"><div class="cc-en">NEXT</div><div class="cc-name">???</div><div class="cc-meta"><span class="gtag"><i></i>COMING</span></div></div></div>`;
+  /* ---------- 이미지 자리표시 ----------
+     imgBox(src, { ratio, contain, cls, alt })
+     → <span class="img"> 안에 <img> 와 자리표시가 같이 들어 있어요.
+     이미지가 없거나 깨지면 자동으로 .is-missing 이 붙어요. */
+  function imgInner(src, alt) {
+    const path = CFG.showMissingPath ? `<small>${esc(src)}</small>` : '';
+    return `<img src="${esc(src)}" alt="${esc(alt || '')}" loading="lazy" decoding="async"><span class="img__ph" aria-hidden="true">${ICON.star}${path}</span>`;
+  }
+  function imgBox(src, opts = {}) {
+    const style = opts.ratio ? ` style="--ratio:${esc(opts.ratio)}"` : '';
+    const cls = ['img', opts.contain ? 'img--contain' : '', opts.cls || ''].filter(Boolean).join(' ');
+    return `<span class="${cls}"${style}>${imgInner(src, opts.alt)}</span>`;
+  }
+  function watchImages(root = document) {
+    $$('.img > img', root).forEach((img) => {
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) img.parentNode.classList.add('is-missing');
+    });
+  }
+  /* 파일이 없어서 error 가 나면 자리표시 표시 (캡처링으로 한 번에 처리) */
+  document.addEventListener(
+    'error',
+    (e) => {
+      const t = e.target;
+      if (t && t.tagName === 'IMG' && t.parentNode && t.parentNode.classList.contains('img')) t.parentNode.classList.add('is-missing');
+    },
+    true
+  );
+  /* HTML에 [data-img] 로 적어 둔 자리를 이미지 박스로 바꿈 */
+  function hydrateImages(root = document) {
+    $$('[data-img]', root).forEach((el) => {
+      if (el.dataset.ready) return;
+      el.dataset.ready = '1';
+      el.classList.add('img');
+      if (el.dataset.contain != null) el.classList.add('img--contain');
+      if (el.dataset.ratio) el.style.setProperty('--ratio', el.dataset.ratio);
+      el.insertAdjacentHTML('afterbegin', imgInner(el.dataset.img, el.dataset.alt));
+    });
+    watchImages(root);
+  }
 
-  SV.sectionHead = (no, en, ko) =>
-    `<div class="sec-head reveal"><span class="sec-no">${no}</span><div><h2 class="sec-en">${en}</h2><p class="sec-ko">${ko}</p></div><span class="sec-line"></span></div>`;
+  /* ---------- 카드 템플릿 ---------- */
+  function charCard(c) {
+    const g = guildOf(c.guild);
+    return `
+      <a class="char-card ${c.status === 'draft' ? 'is-draft' : ''}" href="character.html?id=${esc(c.id)}" data-accent="${esc(g.accent)}" data-id="${esc(c.id)}">
+        <div class="char-card__top">
+          <span class="rank" data-rank="${esc(c.rank)}">${esc(c.rank)}</span>
+          ${glyph(g.id)}
+        </div>
+        ${imgBox(c.images.thumb, { alt: c.name })}
+        <div class="char-card__body">
+          <div class="char-card__en">${esc(c.en)}</div>
+          <div class="char-card__name">${esc(c.name)}</div>
+          <div class="char-card__line">${esc(c.tagline)}</div>
+        </div>
+      </a>`;
+  }
+  function signalCard(label = 'NEW SIGNAL', sub = '아직 도착하지 않은 신호') {
+    return `
+      <div class="signal-card" aria-label="${esc(label)}">
+        <div class="q">?</div>
+        <div class="t">${esc(label)}</div>
+        <div class="s">${esc(sub)}</div>
+      </div>`;
+  }
 
   /* ---------- 헤더 / 푸터 ---------- */
   const NAV = [
-    ['index.html', 'home', 'HOME', '홈'],
-    ['world.html', 'world', 'WORLD', '세계관'],
-    ['guilds.html', 'guilds', 'GUILD', '길드'],
-    ['viewer.html', 'characters', 'CHARACTER', '캐릭터'],
-    ['gallery.html', 'gallery', 'GALLERY', '갤러리']
+    { id: 'world', href: 'world.html', en: 'WORLD', ko: '세계관' },
+    { id: 'guilds', href: 'guilds.html', en: 'GUILDS', ko: '길드' },
+    { id: 'characters', href: 'characters.html', en: 'CHARACTERS', ko: '캐릭터' },
+    { id: 'viewer', href: 'viewer.html', en: 'VIEWER', ko: '모아보기' },
+    { id: 'gallery', href: 'gallery.html', en: 'GALLERY', ko: '갤러리' },
   ];
-  function buildChrome() {
-    const page = document.body.dataset.page;
-    const h = document.getElementById('site-header');
-    if (h) {
-      h.className = 'site-header';
-      h.innerHTML = `<div class="hd-inner">
-        <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">C<b>0</b>SM<b>0</b>S</span></a>
-        <nav class="gnav" id="gnav">${NAV.map(n => `<a href="${n[0]}" class="${n[1] === page || (n[1] === 'characters' && (page === 'viewer' || page === 'character')) ? 'on' : ''}"><span class="n-en">${n[2]}</span><span class="n-ko">${n[3]}</span></a>`).join('')}</nav>
-        <button class="burger" id="burger" aria-label="메뉴" aria-expanded="false"><span></span><span></span><span></span></button></div>`;
-      const b = document.getElementById('burger');
-      b.addEventListener('click', () => {
-        const o = document.body.classList.toggle('nav-open');
-        b.setAttribute('aria-expanded', o);
+  const logoHTML = (extra = '') =>
+    `<a class="logo ${extra}" href="index.html" aria-label="C0SM0S"><span>C</span><span class="zero">0</span><span>S</span><span>M</span><span class="zero">0</span><span>S</span></a>`;
+
+  function mountChrome() {
+    const page = document.body.dataset.page || '';
+    const head = $('#site-header');
+    if (head) {
+      head.className = 'site-header';
+      head.innerHTML = `
+        <div class="wrap site-header__in">
+          ${logoHTML()}
+          <nav class="site-nav" id="site-nav" aria-label="메인 메뉴">
+            ${NAV.map((n) => `<a href="${n.href}" ${n.id === page ? 'aria-current="page"' : ''}><span class="en">${n.en}</span><span class="ko">${n.ko}</span></a>`).join('')}
+          </nav>
+          <a class="btn btn--sm btn--play" href="${esc(CFG.playUrl)}" ${CFG.playUrl !== '#' ? 'target="_blank" rel="noopener"' : ''}>${esc(CFG.playLabel)}<span class="arr"></span></a>
+          <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+        </div>`;
+      const toggle = $('.nav-toggle', head);
+      toggle.addEventListener('click', () => {
+        const open = document.body.classList.toggle('nav-open');
+        toggle.setAttribute('aria-expanded', open);
       });
-      window.addEventListener('scroll', () => h.classList.toggle('scrolled', scrollY > 24), { passive: true });
+      $$('.site-nav a', head).forEach((a) => a.addEventListener('click', () => document.body.classList.remove('nav-open')));
+
+      const solid = () => head.classList.toggle('is-solid', window.scrollY > 24 || document.body.dataset.solid === 'true');
+      solid();
+      window.addEventListener('scroll', solid, { passive: true });
     }
-    const f = document.getElementById('site-footer');
-    if (f) {
-      f.className = 'site-footer';
-      f.innerHTML = `<div class="container ft-inner">
-        <div><div class="logo-text">C<b>0</b>SM<b>0</b>S</div><p class="ft-note">AI 채팅 세계관 소개 사이트 · 제작 중 (가제)</p></div>
-        <div class="ft-links">${NAV.map(n => `<a href="${n[0]}">${n[2]}</a>`).join('')}</div>
-        <p class="ft-copy">이 사이트의 모든 캐릭터와 설정은 창작물입니다.</p></div>`;
+
+    const foot = $('#site-footer');
+    if (foot) {
+      foot.className = 'site-footer';
+      foot.innerHTML = `
+        <div class="wrap">
+          <div class="site-footer__in">
+            <div>
+              ${logoHTML()}
+              <p>${esc(CFG.genre)} — 별빛 아래 길드와 랭킹, 그리고 서로의 비밀로 이어진 세계.</p>
+            </div>
+            <div>
+              <h4>MENU</h4>
+              <ul>${NAV.map((n) => `<li><a href="${n.href}">${n.en} <span style="color:var(--ice-3);font-size:12px">${n.ko}</span></a></li>`).join('')}</ul>
+            </div>
+            <div>
+              <h4>GUILDS</h4>
+              <ul>${D.guilds.map((g) => `<li><a href="guilds.html#${g.id}">${g.en}</a></li>`).join('')}</ul>
+            </div>
+          </div>
+          <div class="site-footer__copy">
+            <span>© C0SM0S. All characters and settings are original.</span>
+            <span>${esc(CFG.totalNote)}</span>
+          </div>
+        </div>`;
     }
   }
 
-  /* ---------- 별 배경 ---------- */
-  function starfield() {
-    let c = document.getElementById('starfield');
-    if (!c) { c = document.createElement('canvas'); c.id = 'starfield'; c.setAttribute('aria-hidden', 'true'); document.body.prepend(c); }
-    const ctx = c.getContext('2d');
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let w, h, S = [], meteor = null, t0 = 0;
-    function init() {
-      w = c.width = innerWidth; h = c.height = innerHeight;
-      const n = Math.min(240, Math.floor(w * h / 8500));
-      S = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.2 + .25, a: Math.random() * 6.28, s: Math.random() * .02 + .004, v: Math.random() * .06 + .008, hue: Math.random() < .12 ? 'gold' : 'w' }));
-    }
-    function draw(t) {
-      ctx.clearRect(0, 0, w, h);
-      for (const s of S) {
-        if (!reduce) { s.a += s.s; s.y += s.v; if (s.y > h) { s.y = 0; s.x = Math.random() * w; } }
-        const o = Math.max(.12, .4 + .5 * Math.sin(s.a));
-        ctx.fillStyle = s.hue === 'gold' ? `rgba(242,196,109,${o})` : `rgba(208,220,255,${o})`;
-        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
-      }
-      if (!reduce) {
-        if (!meteor && t - t0 > 7000 + Math.random() * 5000) { meteor = { x: Math.random() * w * .8 + w * .2, y: Math.random() * h * .4, l: 0 }; t0 = t; }
-        if (meteor) {
-          meteor.x -= 11; meteor.y += 5; meteor.l += 1;
-          const g = ctx.createLinearGradient(meteor.x, meteor.y, meteor.x + 110, meteor.y - 50);
-          g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-          ctx.strokeStyle = g; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(meteor.x, meteor.y); ctx.lineTo(meteor.x + 110, meteor.y - 50); ctx.stroke();
-          if (meteor.l > 70) meteor = null;
-        }
-        requestAnimationFrame(draw);
-      }
-    }
-    init(); requestAnimationFrame(draw);
-    addEventListener('resize', () => { init(); if (reduce) draw(0); });
+  /* ---------- 스크롤 등장 ---------- */
+  let io;
+  function reveal(root = document) {
+    const els = $$('[data-reveal]:not(.is-in)', root);
+    if (!('IntersectionObserver' in window)) return els.forEach((e) => e.classList.add('is-in'));
+    io =
+      io ||
+      new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add('is-in');
+              io.unobserve(en.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+      );
+    els.forEach((el) => io.observe(el));
   }
 
-  /* ---------- 스크롤 리빌 ---------- */
-  SV.reveal = function () {
-    const els = SV.qsa('.reveal:not(.in)');
-    if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-    els.forEach(e => io.observe(e));
-  };
-
-  /* ---------- 라이트박스 ---------- */
-  let LB = null;
-  function lbBuild() {
-    const d = document.createElement('div');
-    d.className = 'lightbox'; d.innerHTML = `<button class="lb-close" aria-label="닫기">✕</button>
-      <button class="lb-nav prev" aria-label="이전">‹</button><button class="lb-nav next" aria-label="다음">›</button>
-      <figure class="lb-fig"><div class="lb-stage"></div><figcaption class="lb-cap"></figcaption></figure>`;
-    document.body.appendChild(d);
-    LB = { el: d, items: [], i: 0 };
-    d.addEventListener('click', e => { if (e.target === d || e.target.classList.contains('lb-close')) SV.lightbox.close(); });
-    SV.qs('.prev', d).addEventListener('click', () => SV.lightbox.go(-1));
-    SV.qs('.next', d).addEventListener('click', () => SV.lightbox.go(1));
-    addEventListener('keydown', e => {
-      if (!d.classList.contains('open')) return;
-      if (e.key === 'Escape') SV.lightbox.close();
-      if (e.key === 'ArrowLeft') SV.lightbox.go(-1);
-      if (e.key === 'ArrowRight') SV.lightbox.go(1);
-    });
+  /* ---------- 초기화 ---------- */
+  function init() {
+    document.documentElement.classList.remove('no-js');
+    mountChrome();
+    hydrateImages();
+    reveal();
   }
-  SV.lightbox = {
-    open(items, i) {
-      if (!LB) lbBuild();
-      LB.items = items; LB.i = i || 0; this.show(); LB.el.classList.add('open'); document.body.classList.add('no-scroll');
-    },
-    show() {
-      const it = LB.items[LB.i];
-      SV.qs('.lb-stage', LB.el).innerHTML = it.cut
-        ? SV.ph(it.src, it.title, { cls: 'cutout lb-cut', eager: true })
-        : SV.ph(it.src, it.title, { ar: it.ar || '3/4', cls: 'lb-ph', eager: true });
-      SV.qs('.lb-cap', LB.el).textContent = it.title + (LB.items.length > 1 ? `  (${LB.i + 1} / ${LB.items.length})` : '');
-      LB.el.classList.toggle('single', LB.items.length < 2);
-    },
-    go(d) { LB.i = (LB.i + d + LB.items.length) % LB.items.length; this.show(); },
-    close() { LB.el.classList.remove('open'); document.body.classList.remove('no-scroll'); }
-  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 
-  document.addEventListener('DOMContentLoaded', () => { buildChrome(); starfield(); SV.reveal(); });
+  window.UI = { $, $$, esc, param, guildOf, charOf, accentOf, ICON, glyph, imgBox, hydrateImages, watchImages, charCard, signalCard, reveal, logoHTML, data: D };
 })();

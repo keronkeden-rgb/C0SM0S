@@ -1,87 +1,158 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WORLD | C0SM0S</title>
+  <meta name="description" content="센티넬과 뿔, 등급과 랭킹, 아르벨 시. C0SM0S 세계가 돌아가는 방식을 소개해요.">
+  <meta property="og:title" content="WORLD | C0SM0S">
+  <meta property="og:description" content="센티넬과 뿔, 등급과 랭킹, 아르벨 시. C0SM0S 세계가 돌아가는 방식을 소개해요.">
+  <meta property="og:image" content="assets/img/common/og.webp">
+  <meta name="theme-color" content="#05060f">
+  <link rel="icon" type="image/svg+xml" href="assets/img/common/favicon.svg">
+
+  <!-- 폰트: Google Fonts (Barlow Condensed / Syncopate / Noto Serif KR) + Pretendard (눈누에도 있는 폰트) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Oxanium:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Noto+Serif+KR:wght@400;600&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/world.css">
 </head>
-<body data-page="world">
+<body data-page="world" class="" >
+  <div class="nebula" aria-hidden="true"></div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
   <header id="site-header"></header>
-  <main>
-    <section class="container page-hero">
-      <p class="crumb en">HOME / <b>WORLD</b></p>
-      <h1>WORLD<small>세계관</small></h1>
-      <p class="lead">뿔을 가진 자들, 센티넬이 살아가는 세계. 아직 설정은 확장 중이며, 이 페이지는 계속 갱신됩니다.</p>
+
+  <main class="page">
+    <section class="wrap page-head">
+      <div class="kicker">SENTINEL VERSE</div>
+      <h1>WORLD<span>센티넬과 뿔, 길드와 랭킹. 이 세계가 돌아가는 방식을 정리했어요.</span></h1>
     </section>
 
-    <!-- 소개 -->
-    <section class="section">
-      <div class="container intro-grid">
-        <div class="reveal">
-          <div id="h1"></div>
-          <p class="body-text">이 세계에서는 어느 날 뿔이 발현된 사람들을 <b>센티넬</b>이라 부릅니다. 뿔은 몸에 닿지 않고 머리 위에 떠 있으며, 마력이 형상화된 것입니다. 센티넬은 이 뿔을 무기로 바꾸어 마물과 맞섭니다.</p>
-          <p class="body-text">센티넬은 반드시 <b>길드</b>에 소속되어야 하고, 능력에 따라 <b>랭크</b>가 매겨집니다. 이 사이트는 그 세계에서 살아가는 인물들을 소개하는 안내서입니다.</p>
-          <div class="construct" style="margin-top:20px"><b>NOTICE</b>가이드를 포함한 세부 설정은 정리 중입니다.</div>
-        </div>
-        <div class="reveal" id="worldImg"></div>
-      </div>
-    </section>
+    <div class="wrap world">
+      <nav class="windex" aria-label="세계관 목차">
+        <a href="#sentinel" class="is-active"><span class="en">SENTINEL</span><span class="ko">센티넬과 가이드</span></a>
+        <a href="#horn"><span class="en">HORN</span><span class="ko">뿔</span></a>
+        <a href="#ranking"><span class="en">RANKING</span><span class="ko">등급과 랭킹</span></a>
+        <a href="#arbel"><span class="en">ARBEL CITY</span><span class="ko">아르벨 시</span></a>
+        <a href="#glossary"><span class="en">GLOSSARY</span><span class="ko">용어집</span></a>
+      </nav>
 
-    <!-- 용어 -->
-    <section class="section">
-      <div class="container">
-        <div id="h2"></div>
-        <div class="term-grid">
-          <article class="panel term reveal"><span class="t-en">SENTINEL</span><h3>센티넬</h3><p>뿔이 발현된 각성자. 각성 시기와 방식은 사람마다 다르다.</p></article>
-          <article class="panel term reveal"><span class="t-en">HORN</span><h3>뿔</h3><p>마력이 형상화된 것. 한 사람당 두 개가 기본이며, 무기로 바꾸어 쓴다. 부서지면 능력을 쓸 수 없고, 뿔은 원래 주인의 이름으로 불린다.</p></article>
-          <article class="panel term reveal"><span class="t-en">GUILD</span><h3>길드</h3><p>센티넬은 길드에 소속되는 것이 필수. 작은 길드는 일이 많고 대형 길드는 자유롭다는 인식이 있다.</p></article>
-          <article class="panel term reveal"><span class="t-en">MONSTER</span><h3>마물</h3><p>센티넬이 사냥하는 대상. 마물에서 나오는 마력석은 다양하게 쓰인다.</p></article>
-          <article class="panel term reveal"><span class="t-en">DUNGEON</span><h3>던전</h3><p>마물이 모이는 장소. 의뢰와 레이드를 통해 공략한다.</p></article>
-          <article class="panel term reveal"><span class="t-en">ASSOCIATION</span><h3>협회</h3><p>센티넬의 랭크 측정과 공식 보고를 맡는 기관.</p></article>
-          <article class="panel term reveal pending"><span class="t-en">GUIDE</span><h3>가이드</h3><p>설정 준비 중.</p></article>
-        </div>
-      </div>
-    </section>
+      <div class="wmain">
+        <section class="wsec" id="sentinel">
+          <h2>SENTINEL &amp; GUIDE<small>센티넬과 가이드 <span class="draft">DRAFT</span></small></h2>
+          <p class="lead">각성한 사람, 센티넬.</p>
+          <p>센티넬은 각성과 함께 머리 위에 뿔을 얻고, 그 뿔의 힘으로 마물과 싸워요. 센티넬 곁에는 가이드라는 존재도 있어요. 가이드의 세부 설정은 아직 정리 중이에요.</p>
+          <div class="duo">
+            <div class="duo__c">
+              <h3>SENTINEL<small>각성한 사람</small></h3>
+              <ul>
+                <li>각성하면 머리 위에 뿔이 생겨요.</li>
+                <li>뿔로 능력을 써서 마물과 싸워요.</li>
+                <li>관리를 위해 반드시 길드에 가입해요.</li>
+                <li>등급은 F부터 SSS까지예요.</li>
+              </ul>
+            </div>
+            <div class="duo__c">
+              <h3>GUIDE<small>세부 설정은 정리 중이에요</small></h3>
+              <ul>
+                <li>센티넬 곁에서 함께하는 존재예요.</li>
+                <li>역할과 규칙은 공개되는 대로 이곳에 추가돼요.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-    <!-- 랭크 -->
-    <section class="section">
-      <div class="container">
-        <div id="h3"></div>
-        <div class="rank-list" id="rankList"></div>
-      </div>
-    </section>
+        <section class="wsec" id="horn">
+          <h2>HORN<small>뿔</small></h2>
+          <p class="lead">각성한 센티넬에게만 생기는 마력 결정체.</p>
+          <p>뿔이 부서지면 그 뿔의 능력은 쓸 수 없어요. 하급 뿔은 색이 특별히 예쁜 게 아니면 거의 일회용으로 쓰여요.</p>
+          <div class="facts">
+            <div class="fact"><b>COUNT</b><p>한 사람당 기본 2개예요. 부서져도 보통은 다시 자라요.</p></div>
+            <div class="fact"><b>OWNER</b><p>뿔은 원래 주인의 이름으로 불러요. 주인이 직접 지정해 마력을 넘기지 않는 이상 남의 뿔은 쓸 수 없어요.</p></div>
+            <div class="fact"><b>SIZE</b><p>뿔의 크기와 능력의 세기는 관련이 없어요.</p></div>
+          </div>
+          <div class="types">
+            <div class="t"><b>PHYSICAL</b><span>물리형. 몸으로 싸우거나 무기를 만들어 내는 등 실체가 있는 능력이에요.</span></div>
+            <div class="t"><b>MAGIC</b><span>마법형. 주로 원거리에서 치유, 얼음, 불 같은 힘을 다뤄요.</span></div>
+          </div>
+        </section>
 
-    <!-- 길드 -->
-    <section class="section">
-      <div class="container">
-        <div id="h4"></div>
-        <div class="wg-list" id="wgList"></div>
-        <div class="btn-row" style="margin-top:28px"><a class="btn" href="guilds.html">GUILD</a><a class="btn" href="viewer.html">CHARACTER</a></div>
-      </div>
-    </section>
+        <section class="wsec" id="ranking">
+          <h2>RANKING<small>등급과 랭킹</small></h2>
+          <p class="lead">F부터 SSS까지. 순위는 오직 1대1 대결로만 바뀌어요.</p>
+          <div class="ladder" id="ladder"></div>
 
-    <!-- 장소 -->
-    <section class="section">
-      <div class="container">
-        <div id="h5"></div>
-        <div class="place-grid">
-          <article class="panel place reveal"><div id="pl1"></div><div class="pl-body"><span class="t-en">CITY</span><h3>아르벨 시</h3><p>센티넬들이 많이 거주하는 도시.</p></div></article>
-          <article class="panel place reveal"><div id="pl2"></div><div class="pl-body"><span class="t-en">DUNGEON</span><h3>던전 입구</h3><p>의뢰와 레이드의 출발점.</p></div></article>
-          <article class="panel place reveal pending"><div class="ph-empty">+</div><div class="pl-body"><span class="t-en">COMING</span><h3>???</h3><p>새로운 장소가 추가될 예정입니다.</p></div></article>
-        </div>
+          <ol class="rules">
+            <li>처음 각성하면 국가가 등급을 측정하고, 그 뒤에 길드를 고를 수 있어요. 메이본은 길드마스터의 스카우트로만 들어가요.</li>
+            <li>같은 등급의 센티넬끼리만 대결할 수 있어요. 도전은 거절할 수 있고, 심판은 국가 기관에서 나와요.</li>
+            <li>도전자가 이기면 상대의 순위를 차지하고, 사이에 낀 센티넬들은 한 단계씩 내려가요.</li>
+            <li>승급은 임무를 누적해서 일정 수에 닿으면 치르는 승급전으로 결정돼요. A급 이하는 국가가 정한 같은 등급의 상대와, 인원이 정해진 S급과 SS급은 바로 위 등급의 꼴찌와 겨뤄요.</li>
+            <li>랭킹은 S급부터 있고, 공개되는 순위는 300위까지예요. SSS는 세계 랭킹 1위를 꺾은 사람이 돼요.</li>
+          </ol>
+
+          <div class="sim">
+            <div class="sim__head">
+              <h3>RANKING MATCH</h3>
+              <p>S급 랭킹을 예시로 직접 해볼 수 있어요. 도전자를 고르고, 더 높은 순위의 상대를 고른 다음 결과를 선택해 보세요.</p>
+            </div>
+            <div class="sim__body">
+              <div class="sim__list" id="simList" aria-label="S급 랭킹 예시"></div>
+              <div class="sim__side">
+                <p class="sim__step" id="simStep"></p>
+                <div class="sim__btns">
+                  <button type="button" class="btn btn--sm" id="simWin" disabled>도전자 승리</button>
+                  <button type="button" class="btn btn--sm btn--ghost" id="simLose" disabled>도전 실패</button>
+                  <button type="button" class="btn btn--sm btn--ghost" id="simRefuse" disabled>도전 거절</button>
+                </div>
+                <p class="sim__log" id="simLog" aria-live="polite"></p>
+                <button type="button" class="sec-link" id="simReset" style="justify-self:start">RESET</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="wsec" id="arbel">
+          <h2>ARBEL CITY<small>아르벨 시</small></h2>
+          <p class="lead">세 개의 길드가 서로의 궤도를 겹쳐 돌고 있는 도시.</p>
+          <p>이곳은 가상의 도시예요. 세 길드가 던전 의뢰와 레이드 기록을 두고 서로 경쟁해요.</p>
+          <div class="map">
+            <svg viewBox="0 0 800 340" role="img" aria-label="아르벨 시를 도는 세 길드의 궤도">
+              <defs>
+                <radialGradient id="core"><stop offset="0" stop-color="#ffd23f" stop-opacity=".85"/><stop offset="1" stop-color="#ff3d9a" stop-opacity="0"/></radialGradient>
+              </defs>
+              <g fill="none" stroke="rgba(176,190,255,.3)" stroke-width="1">
+                <ellipse cx="400" cy="170" rx="330" ry="110" transform="rotate(-14 400 170)"/>
+                <ellipse cx="400" cy="170" rx="250" ry="84" transform="rotate(10 400 170)"/>
+                <ellipse cx="400" cy="170" rx="170" ry="56" transform="rotate(-34 400 170)"/>
+              </g>
+              <circle cx="400" cy="170" r="48" fill="url(#core)"/>
+              <circle cx="400" cy="170" r="5" fill="#e8ecff"/>
+              <text x="400" y="236" text-anchor="middle" fill="#a6b0d8" style="font-family:var(--f-display);letter-spacing:.3em;font-size:14px">ARBEL CITY</text>
+              <a href="guilds.html#eclipse"><circle cx="720" cy="90" r="8" fill="#ffd23f"/><text x="706" y="76" text-anchor="end" fill="#ffd23f" style="font-family:var(--f-display);letter-spacing:.2em;font-size:16px;font-weight:600">ECLIPSE</text></a>
+              <a href="guilds.html#spica"><circle cx="154" cy="127" r="8" fill="#b9cdff"/><text x="168" y="112" fill="#b9cdff" style="font-family:var(--f-display);letter-spacing:.2em;font-size:16px;font-weight:600">SPICA</text></a>
+              <a href="guilds.html#mabon"><circle cx="259" cy="265" r="8" fill="#ff3d9a"/><text x="273" y="290" fill="#ff3d9a" style="font-family:var(--f-display);letter-spacing:.2em;font-size:16px;font-weight:600">MABON</text></a>
+            </svg>
+            <div class="map__legend" id="mapLegend"></div>
+          </div>
+        </section>
+
+        <section class="wsec" id="glossary">
+          <h2>GLOSSARY<small>용어집</small></h2>
+          <div class="gloss-tools"><input type="search" id="glossQ" placeholder="용어 검색" aria-label="용어 검색"></div>
+          <div class="gloss" id="gloss"></div>
+        </section>
       </div>
-    </section>
+    </div>
   </main>
   <footer id="site-footer"></footer>
+
   <script src="js/data.js"></script>
   <script src="js/common.js"></script>
+  <script src="js/starfield.js"></script>
   <script src="js/world.js"></script>
 </body>
 </html>

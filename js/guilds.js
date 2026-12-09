@@ -1,43 +1,77 @@
-/* guilds.js — 길드별 보기 (탭 + 해시) */
+/* ==========================================================================
+   C0SM0S — guilds.js  (guilds.html)
+   길드 탭 · 길드 상세 · 소속 캐릭터 · 길드 비교표
+   주소 뒤에 #eclipse / #spica / #mabon 을 붙이면 해당 길드가 바로 열려요.
+   ========================================================================== */
 (function () {
-  const SV = window.SV, tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
+  'use strict';
+  const { $, $$, esc, data: D, imgBox, glyph, charCard, guildOf, charOf } = window.UI;
 
-  tabs.innerHTML = SV.guilds.map(g =>
-    `<button class="g-tab" role="tab" data-guild="${g.id}" data-id="${g.id}"><span class="en">${g.en}</span><span class="ko">${g.name}</span></button>`).join('');
+  const tabs = $('#gtabs'), view = $('#gview'), cmp = $('#compare');
+  if (!tabs || !view) return;
 
-  function render(id) {
-    const g = SV.guild(id) || SV.guilds[0];
-    SV.qsa('.g-tab', tabs).forEach(b => {
-      const on = b.dataset.id === g.id;
-      b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
+  tabs.innerHTML = D.guilds
+    .map(
+      (g) => `<button type="button" class="gtab" role="tab" data-id="${esc(g.id)}" data-accent="${esc(g.accent)}" aria-controls="gview">
+        ${glyph(g.id)}<div><b>${esc(g.en)}</b><span>${esc(g.name)} · ${esc(g.motif)}</span></div></button>`
+    )
+    .join('');
+
+  function show(id, swap) {
+    const g = guildOf(id) || D.guilds[0];
+    $$('.gtab', tabs).forEach((t) => {
+      const on = t.dataset.id === g.id;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on);
     });
-    const members = SV.characters.filter(c => c.guild === g.id);
-    const leader = SV.char(g.leader);
-    // 길드마스터를 맨 앞으로
-    members.sort((a, b) => (b.id === g.leader) - (a.id === g.leader) || a.no - b.no);
+    view.dataset.accent = g.accent;
+    view.innerHTML = `
+      <div class="gview__hero">
+        ${imgBox(g.banner, { alt: g.name })}
+        <div class="gview__txt">
+          ${glyph(g.id)}
+          <div class="gview__motif">${esc(g.motif)}</div>
+          <h2 class="gview__en">${esc(g.en)}</h2>
+          <div class="gview__ko">${esc(g.name)}</div>
+          <p class="gview__lead">${esc(g.lead)}</p>
+          <p class="gview__desc">${esc(g.desc)}</p>
+        </div>
+      </div>
+      <div class="gspecs">${g.specs.map((s) => `<div class="gspec"><b>${esc(s.label)}</b><p>${esc(s.value)}</p></div>`).join('')}</div>
+      <div class="gmem-head"><h2>MEMBERS</h2><span>길드원 ${g.members.length}명 · 앞으로 더 늘어날 수 있어요</span></div>
+      <div class="gmem">${g.members.map((m) => charCard(charOf(m))).join('')}</div>`;
 
-    panel.setAttribute('data-guild', g.id);
-    panel.innerHTML = `
-      <div class="gp-hero">${SV.ph(SV.p.guildCover(g.id), g.en + ' COVER', { guild: g.id })}
-        <div class="gp-info">
-          <div class="gp-emblem">${SV.ph(SV.p.guildEmblem(g.id), 'EMBLEM', { ar: '1/1', guild: g.id })}</div>
-          <h2 class="gp-en">${g.en}</h2><div class="gp-name">${g.name}</div><p class="gp-tag">${SV.esc(g.tagline)}</p>
-        </div></div>
-      <p class="gp-desc">${SV.esc(g.desc)}</p>
-      <div class="gp-facts"><span><b>CONCEPT</b>${SV.esc(g.concept)}</span>
-        <span><b>MASTER</b>${leader ? leader.name : '???'}</span>
-        <span><b>MEMBER</b>${members.length}+</span></div>
-      <div class="gp-sub">MEMBERS</div>
-      <div class="char-grid">${members.map(c => {
-        const card = SV.charCard(c);
-        return c.id === g.leader ? card.replace('</div>\n      <div class="cc-body">', '<span class="master-badge">MASTER</span></div>\n      <div class="cc-body">') : card;
-      }).join('')}${SV.slotCard('NEW MEMBER ???')}</div>`;
+    /* 길드마스터 표시 */
+    const m = $(`.gmem .char-card[data-id="${g.master}"]`, view);
+    if (m) m.insertAdjacentHTML('beforeend', '<span class="tag tag--accent gmem__master" style="background:rgba(5,6,15,.8)">GUILD MASTER</span>');
+
+    if (swap) {
+      view.classList.remove('is-swap');
+      void view.offsetWidth;
+      view.classList.add('is-swap');
+    }
   }
 
-  tabs.addEventListener('click', e => {
-    const b = e.target.closest('.g-tab'); if (!b) return;
-    history.replaceState(null, '', '#' + b.dataset.id); render(b.dataset.id);
+  tabs.addEventListener('click', (e) => {
+    const t = e.target.closest('.gtab');
+    if (!t) return;
+    history.replaceState(null, '', '#' + t.dataset.id);
+    show(t.dataset.id, true);
   });
-  addEventListener('hashchange', () => render(location.hash.slice(1)));
-  render(location.hash.slice(1));
+  window.addEventListener('hashchange', () => show(location.hash.slice(1), true));
+  show(location.hash.slice(1) || D.guilds[0].id, false);
+
+  /* ---------- 비교표 ---------- */
+  if (cmp) {
+    const labels = D.guilds[0].specs.map((s) => s.label);
+    cmp.innerHTML = `
+      <table>
+        <thead><tr><th></th>${D.guilds.map((g) => `<th>${esc(g.en)}</th>`).join('')}</tr></thead>
+        <tbody>
+          <tr><th scope="row">MOTIF</th>${D.guilds.map((g) => `<td>${esc(g.motif)}</td>`).join('')}</tr>
+          ${labels.map((l, i) => `<tr><th scope="row">${esc(l)}</th>${D.guilds.map((g) => `<td>${esc((g.specs[i] || {}).value || '-')}</td>`).join('')}</tr>`).join('')}
+          <tr><th scope="row">MASTER</th>${D.guilds.map((g) => `<td>${esc(charOf(g.master).name)} <span style="color:var(--ice-3)">(${esc(charOf(g.master).rank)})</span></td>`).join('')}</tr>
+        </tbody>
+      </table>`;
+  }
 })();

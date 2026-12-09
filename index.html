@@ -1,89 +1,135 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>C0SM0S | 세계관 소개</title>
-  <meta name="description" content="C0SM0S - 센티넬 버스 AI 채팅 세계관 소개 사이트">
+  <title>C0SM0S | 센티넬 버스 세계관</title>
+  <meta name="description" content="C0SM0S는 센티넬 버스 AI 채팅 세계관 소개 사이트예요. 캐릭터와 길드, 세계의 규칙을 둘러보세요.">
+  <meta property="og:title" content="C0SM0S | 센티넬 버스 세계관">
+  <meta property="og:description" content="C0SM0S는 센티넬 버스 AI 채팅 세계관 소개 사이트예요. 캐릭터와 길드, 세계의 규칙을 둘러보세요.">
+  <meta property="og:image" content="assets/img/common/og.webp">
+  <meta name="theme-color" content="#05060f">
+  <link rel="icon" type="image/svg+xml" href="assets/img/common/favicon.svg">
+
+  <!-- 폰트: Google Fonts (Barlow Condensed / Syncopate / Noto Serif KR) + Pretendard (눈누에도 있는 폰트) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Oxanium:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Noto+Serif+KR:wght@400;600&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
-<body data-page="home">
+<body data-page="home" class="" >
+  <div class="nebula" aria-hidden="true"></div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
   <header id="site-header"></header>
 
   <main>
-    <!-- HERO -->
     <section class="hero">
-      <div class="hero-bg" id="heroBg"></div>
-      <div class="hero-orbit" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-      <div class="container hero-inner">
-        <p class="hero-eyebrow en">AI CHAT WORLD GUIDE</p>
-        <h1 class="hero-title">C<span>0</span>SM<span>0</span>S</h1>
-        <p class="hero-catch" id="heroCatch"></p>
-        <div class="btn-row">
-          <a class="btn primary" href="world.html">WORLD</a>
-          <a class="btn" href="viewer.html">CHARACTER VIEWER</a>
+      <div class="hero__vert" aria-hidden="true">SENTINEL VERSE / ARBEL CITY</div>
+      <div class="wrap hero__in">
+        <div class="hero__txt">
+          <div class="hero__kicker">SENTINEL VERSE</div>
+          <h1 class="logo hero__logo" aria-label="C0SM0S"><span>C</span><span class="zero">0</span><span>S</span><span>M</span><span class="zero">0</span><span>S</span></h1>
+          <p class="hero__lead">뿔을 가진 센티넬들이 길드와 랭킹으로 서로의 궤도를 겹쳐 도는 도시, 아르벨 시.</p>
+          <p class="hero__sub">AI 채팅 세계관 소개 사이트예요. 캐릭터와 길드, 세계의 규칙을 둘러보세요.</p>
+          <div class="hero__cta">
+            <a class="btn" href="world.html">WORLD<span class="arr"></span></a>
+            <a class="btn btn--ghost" href="characters.html">CHARACTERS<span class="arr"></span></a>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <div class="hero__key" data-img="assets/img/common/hero.webp" data-ratio="4/5" data-alt="C0SM0S 키비주얼"></div>
+          <div class="orbit" aria-hidden="true">
+            <div class="orbit__ring"><div class="orbit__spin"></div></div>
+            <div class="orbit__ring"><div class="orbit__spin"></div></div>
+            <div class="orbit__ring"><div class="orbit__spin"></div></div>
+          </div>
+          <div class="hero__cap"><span>KEY VISUAL</span><b>ARBEL <em>CITY</em></b></div>
         </div>
       </div>
-      <a class="scroll-cue" href="#news" aria-label="아래로"><span>SCROLL</span><i></i></a>
-    </section>
-
-    <!-- NEWS -->
-    <section class="section" id="news">
-      <div class="container">
-        <div id="newsHead"></div>
-        <ul class="news-list panel reveal" id="newsList"></ul>
+      <div class="scroll" aria-hidden="true">SCROLL</div>
+      <div class="ticker" aria-label="새 소식">
+        <div class="ticker__label">NEWS</div>
+        <div class="ticker__view" id="ticker-view"></div>
       </div>
     </section>
 
-    <!-- CONTENTS -->
-    <section class="section">
-      <div class="container">
-        <div id="contentsHead"></div>
-        <div class="menu-grid" id="menuGrid"></div>
-      </div>
-    </section>
-
-    <!-- GUILD -->
-    <section class="section">
-      <div class="container">
-        <div id="guildHead"></div>
-        <div class="guild-cards" id="guildCards"></div>
-      </div>
-    </section>
-
-    <!-- CHARACTER -->
-    <section class="section">
-      <div class="container">
-        <div id="charHead"></div>
-        <div class="char-rail" id="charRail"></div>
-        <p class="rail-note reveal">※ 캐릭터는 12명이 전부가 아닙니다. 새로운 신호가 계속 수신되고 있습니다.</p>
-        <div class="btn-row" style="margin-top:28px">
-          <a class="btn primary" href="viewer.html">CHARACTER</a>
-          <a class="btn pink" href="characters.html">전체보기</a>
+    <section class="section" id="about">
+      <div class="wrap about">
+        <div class="about__text" data-reveal>
+          <h2 class="sec-title"><span class="en">ABOUT</span><span class="ko">C0SM0S란?</span></h2>
+          <p class="about__big" style="margin-top:28px">각성한 사람의 머리 위에 뿔이 돋는 세계. 그 뿔로 싸우는 사람들을 센티넬이라고 불러요.</p>
+          <p>아르벨 시에는 세 개의 길드가 있고, 센티넬은 관리를 위해 반드시 길드에 들어가야 해요. 순위는 오직 1대1 대결로만 바뀌어요.</p>
+          <p>이 사이트에서는 지금 제작 중인 캐릭터와 세 길드를 소개해요. 아직 구체화되지 않은 캐릭터는 DRAFT로 표시되어 있고, 새로운 인물은 앞으로도 계속 늘어날 수 있어요.</p>
+        </div>
+        <div data-reveal>
+          <div class="stats">
+            <div class="stat"><b id="statChars">12<sup>+</sup></b><span>등록된 캐릭터</span><small>CHARACTERS</small></div>
+            <div class="stat"><b id="statGuilds">3</b><span>아르벨 시의 길드</span><small>GUILDS</small></div>
+            <div class="stat"><b>F<sup>–</sup>SSS</b><span>센티넬의 등급</span><small>RANKS</small></div>
+          </div>
+          <p class="stats-note">캐릭터 수는 12명에서 멈추지 않아요.</p>
         </div>
       </div>
     </section>
 
-    <!-- GALLERY -->
-    <section class="section">
-      <div class="container">
-        <div id="galleryHead"></div>
-        <div class="gal-strip" id="galStrip"></div>
-        <div class="btn-row" style="margin-top:28px"><a class="btn" href="gallery.html">ALL GALLERY</a></div>
+    <section class="section section--tight" id="world">
+      <div class="wrap">
+        <div class="sec-head"><h2 class="sec-title"><span class="en">WORLD</span><span class="ko">세계관</span></h2><a class="sec-link" href="world.html">VIEW ALL<span class="arr"></span></a></div>
+        <div class="wgrid" id="wgrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="guilds">
+      <div class="wrap">
+        <div class="sec-head"><h2 class="sec-title"><span class="en">GUILDS</span><span class="ko">길드</span></h2><a class="sec-link" href="guilds.html">VIEW ALL<span class="arr"></span></a></div>
+        <div class="gpanels" id="gpanels"></div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="wrap pick" id="pick"></div>
+    </section>
+
+    <section class="section" id="characters">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><h2 class="sec-title"><span class="en">CHARACTERS</span><span class="ko">캐릭터</span></h2></div>
+          <div style="display:flex;align-items:center;gap:24px">
+            <div class="rail-ctrl">
+              <button type="button" id="railPrev" aria-label="이전"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2 4 8l6 6"/></svg></button>
+              <button type="button" id="railNext" aria-label="다음"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 2 6 6-6 6"/></svg></button>
+            </div>
+            <a class="sec-link" href="characters.html">VIEW ALL<span class="arr"></span></a>
+          </div>
+        </div>
+        <div class="rail" id="rail"></div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="gallery">
+      <div class="wrap">
+        <div class="sec-head"><h2 class="sec-title"><span class="en">GALLERY</span><span class="ko">갤러리</span></h2><a class="sec-link" href="gallery.html">VIEW ALL<span class="arr"></span></a></div>
+        <div class="ggrid" id="ggrid"></div>
+      </div>
+    </section>
+
+    <section class="signal">
+      <div class="wrap">
+        <h2>MORE TO COME</h2>
+        <p>12명이 전부가 아니에요. 새로운 인물은 앞으로도 계속 추가될 예정이에요.</p>
+        <a class="btn" href="viewer.html">OPEN VIEWER<span class="arr"></span></a>
       </div>
     </section>
   </main>
-
   <footer id="site-footer"></footer>
 
   <script src="js/data.js"></script>
   <script src="js/common.js"></script>
-  <script src="js/index.js"></script>
+  <script src="js/starfield.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

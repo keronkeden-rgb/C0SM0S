@@ -1,75 +1,107 @@
-/* viewer.css — 캐릭터 모아보기 (한 명씩 스크롤 스냅) */
-body.viewer-page { overflow: hidden; padding-top: 0; }
-.viewer-page .site-header { background: linear-gradient(rgba(7,11,24,.85), transparent); }
+/* ==========================================================================
+   C0SM0S — viewer.css  (viewer.html)
+   캐릭터를 한 명씩, 화면 한 장씩 스크롤로 넘겨 보는 페이지
+   ========================================================================== */
 
-.v-wrap { height: 100vh; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; outline: 0; }
-.v-slide { position: relative; height: 100vh; scroll-snap-align: start; scroll-snap-stop: always; display: flex; align-items: center; overflow: hidden; padding: var(--header-h) 0 0; }
+html.viewer-html, .viewer-page { height: 100%; overflow: hidden; }
+.viewer-page .site-footer { display: none; }
 
-.v-bg { position: absolute; inset: 0; z-index: -2; }
-.v-bg .ph { height: 100%; opacity: .5; filter: saturate(.9); }
-.v-slide::before { content: ''; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, rgba(7,11,24,.95) 0%, rgba(7,11,24,.55) 55%, rgba(7,11,24,.8) 100%),
-              radial-gradient(60% 60% at 75% 50%, color-mix(in srgb, var(--c, var(--blue)) 22%, transparent), transparent); }
-.v-big { position: absolute; right: -2vw; bottom: -6vh; z-index: -1; font-family: var(--font-d); font-weight: 700; font-size: clamp(120px, 24vw, 340px); line-height: .85; letter-spacing: .04em; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--c, var(--blue)) 35%, transparent); white-space: nowrap; pointer-events: none; }
+.viewer { position: fixed; inset: 0; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; outline: none; overscroll-behavior: contain; scrollbar-width: none; }
+.viewer::-webkit-scrollbar { display: none; }
 
-.v-inner { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 72px 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; height: 100%; }
-.v-text { max-width: 480px; transform: translateY(24px); opacity: 0; transition: .8s var(--ease) .1s; }
-.v-slide.active .v-text { transform: none; opacity: 1; }
-.v-no { font-family: var(--font-d); letter-spacing: .3em; font-size: 12px; color: var(--c); display: flex; align-items: center; gap: 12px; }
-.v-no::after { content: ''; width: 44px; height: 1px; background: var(--c); }
-.v-en { font-family: var(--font-d); font-weight: 700; font-size: clamp(38px, 6vw, 72px); letter-spacing: .1em; line-height: 1; margin-top: 14px; }
-.v-name { font-size: clamp(20px, 2.6vw, 28px); font-weight: 700; margin: 8px 0 4px; }
-.v-title { font-size: 13px; color: var(--muted); }
-.v-meta { display: flex; gap: 14px; align-items: center; margin: 18px 0; }
-.v-sum { color: #c3ccee; font-size: 14px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-.v-tags { margin: 16px 0 24px; }
+.vslide { --accent: var(--magenta); position: relative; height: 100vh; height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; padding-top: var(--header-h); overflow: hidden; display: grid; }
+.vslide__bg {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: clamp(120px, 24vw, 380px);
+  line-height: 0.8;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line-strong);
+  opacity: 0.8;
+  pointer-events: none;
+  user-select: none;
+}
+.vslide__glow { position: absolute; inset: 0; background: radial-gradient(40% 55% at var(--gx, 70%) 55%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%); pointer-events: none; }
+.vslide.is-flip { --gx: 30%; }
 
-.v-art { position: relative; height: min(78vh, 760px); display: flex; justify-content: center; align-items: center; transform: translateX(30px); opacity: 0; transition: 1s var(--ease) .15s; }
-.v-slide.active .v-art { transform: none; opacity: 1; }
-.v-art .ph.cutout { height: 100%; }
-.v-art::after { content: ''; position: absolute; left: 50%; bottom: -1.5vh; width: 62%; height: 5vh; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c, var(--blue)) 45%, transparent), transparent); filter: blur(6px); z-index: -1; }
-.v-art::before { content: ''; position: absolute; width: 85%; aspect-ratio: 1; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--c, var(--blue)) 40%, transparent); animation: spin 70s linear infinite; z-index: -1; }
-.v-art .ph-btn { height: 100%; display: block; cursor: zoom-in; }
+.vslide__in { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(16px, 4vw, 64px); height: 100%; padding-bottom: 24px; }
+.vslide.is-flip .vslide__stage { order: -1; }
 
-/* 마지막: 빈자리 */
-.v-slide.v-last { justify-content: center; text-align: center; }
-.v-last .lead-en { font-family: var(--font-d); font-weight: 700; font-size: clamp(32px, 7vw, 80px); letter-spacing: .14em; line-height: 1.05; }
-.v-last .plus { font-size: 72px; color: var(--line-strong); animation: pulse 2.6s ease-in-out infinite; line-height: 1; }
-.v-last p { color: var(--muted); margin: 14px 0 28px; }
-.v-last .btn-row { justify-content: center; }
+/* 스테이지: 입상 또는 일러스트 */
+.vslide__stage { position: relative; height: 100%; max-height: calc(100svh - var(--header-h) - 40px); display: flex; flex-direction: column; align-items: center; gap: 12px; min-height: 0; }
+.vframe { position: relative; flex: 1 1 0; min-height: 0; aspect-ratio: 2/3; max-width: 100%; }
+.vframe .img { position: absolute; inset: 0; background: transparent; }
+.vframe .img--illust { background: linear-gradient(160deg, var(--panel-2), var(--panel)); box-shadow: 0 0 0 1px var(--line-strong); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); }
+.vframe__ring { position: absolute; left: -16%; right: -16%; top: 38%; height: 40%; border: 1px solid var(--line-strong); border-radius: 50%; transform: rotate(-14deg); pointer-events: none; }
+.vframe__ring::after { content: ''; position: absolute; right: 12%; top: 10%; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+.vthumbs { flex: none; display: flex; gap: 6px; z-index: 3; margin-bottom: 4px; }
+.vthumbs button { width: 44px; aspect-ratio: 1; border: 1px solid var(--line-strong); background: rgba(5, 6, 15, 0.7); font-family: var(--f-display); font-size: 12px; letter-spacing: 0.06em; color: var(--ice-3); display: grid; place-items: center; transition: border-color 0.2s, color 0.2s; }
+.vthumbs button:hover { color: var(--ice); }
+.vthumbs button.is-on { border-color: var(--accent); color: var(--accent); }
 
-/* 전체보기 버튼 */
-.v-all { position: fixed; top: calc(var(--header-h) + 14px); right: 24px; z-index: 60; background: rgba(7, 11, 24, .7); backdrop-filter: blur(8px); }
-.grid-ic { width: 4px; height: 4px; background: currentColor; box-shadow: 6px 0 currentColor, 12px 0 currentColor, 0 6px currentColor, 6px 6px currentColor, 12px 6px currentColor, 0 12px currentColor, 6px 12px currentColor, 12px 12px currentColor; margin: 0 6px 0 4px; align-self: center; transform: translateY(-6px); }
-.v-all::after { display: none; }
-@media (max-width: 860px) { .v-all { right: 12px; padding: 7px 12px; } }
+/* 정보 */
+.vinfo { display: grid; gap: 16px; align-content: center; max-width: 520px; }
+.vslide.is-flip .vinfo { justify-self: end; }
+.vinfo__meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.vinfo__guild { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-display); font-weight: 600; letter-spacing: 0.2em; font-size: 14px; color: var(--accent); }
+.vinfo__guild .glyph { width: 22px; height: 22px; }
+.vinfo__en { font-family: var(--f-display); font-weight: 700; font-style: italic; font-size: clamp(54px, 8.5vw, 124px); line-height: 0.88; letter-spacing: 0.01em; text-transform: uppercase; }
+.vinfo__name { font-size: clamp(20px, 2.2vw, 28px); font-weight: 700; }
+.vinfo__tag { font-family: var(--f-serif); font-size: clamp(16px, 1.7vw, 20px); color: var(--ice); line-height: 1.7; padding-left: 16px; border-left: 2px solid var(--accent); }
+.vinfo__sum { color: var(--ice-2); font-size: 14px; line-height: 1.75; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.vinfo__btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.vinfo .btn { --b: var(--accent); }
+.vslide[data-accent='sun'] .btn:not(.btn--ghost), .vslide[data-accent='frost'] .btn:not(.btn--ghost) { color: #11131f; }
 
-/* 도트 / 카운터 */
-.v-dots { position: fixed; right: 22px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 50; }
-.v-dot { width: 10px; height: 10px; border: 1px solid var(--line-strong); border-radius: 50%; position: relative; transition: .3s; }
-.v-dot::after { content: attr(data-name); position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-family: var(--font-d); font-size: 11px; letter-spacing: .14em; white-space: nowrap; opacity: 0; pointer-events: none; transition: .25s; color: var(--text); }
-.v-dot:hover::after { opacity: 1; }
-.v-dot.on { background: var(--c, var(--blue)); border-color: var(--c, var(--blue)); transform: scale(1.4); box-shadow: 0 0 10px var(--c, var(--blue)); }
-.v-dot.empty { border-style: dashed; }
-.v-counter { position: fixed; left: 24px; bottom: 28px; z-index: 50; font-family: var(--font-d); display: flex; align-items: baseline; gap: 8px; }
-.v-counter b { font-size: 32px; color: var(--text); }
-.v-counter span { font-size: 12px; color: var(--muted); letter-spacing: .14em; }
-.v-hint { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50; font-family: var(--font-d); font-size: 10px; letter-spacing: .4em; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 8px; transition: opacity .4s; }
-.v-hint i { width: 1px; height: 32px; background: linear-gradient(var(--blue), transparent); animation: cue 2s ease-in-out infinite; transform-origin: top; }
-.v-hint.hide { opacity: 0; }
-@keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { opacity: 0; } }
+/* 마지막: 새 신호 */
+.vslide--signal .vslide__in { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+.vslide--signal h2 { font-family: var(--f-display); font-style: italic; font-weight: 700; font-size: clamp(56px, 11vw, 150px); line-height: 0.9; }
+.vslide--signal p { color: var(--ice-2); max-width: 30em; margin: 16px auto 28px; }
+.vsig-ring { position: absolute; left: 50%; top: 52%; width: 90vw; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; transform: translate(-50%, -50%) rotate(-14deg) scaleY(0.3); }
+.vsig-ring:nth-child(2) { width: 60vw; border-color: var(--line-strong); }
+
+/* HUD */
+.vhud { position: fixed; z-index: 30; pointer-events: none; }
+.vhud > * { pointer-events: auto; }
+.vdots { right: clamp(10px, 2vw, 28px); top: 50%; transform: translateY(-50%); display: grid; gap: 2px; }
+.vdots button { position: relative; width: 28px; height: 22px; display: grid; place-items: center; }
+.vdots button::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--ice-3); transition: transform 0.3s var(--ease), background 0.3s; }
+.vdots button:hover::before { background: var(--ice); transform: scale(1.4); }
+.vdots button.is-on::before { background: var(--dot, var(--magenta)); transform: scale(2); box-shadow: 0 0 10px var(--dot, var(--magenta)); }
+.vdots button span { position: absolute; right: 30px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-family: var(--f-display); letter-spacing: 0.16em; font-size: 12px; padding: 3px 8px; background: rgba(5, 6, 15, 0.9); border: 1px solid var(--line-strong); opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+.vdots button:hover span { opacity: 1; }
+
+.vcount { left: clamp(14px, 3vw, 40px); bottom: 22px; font-family: var(--f-display); font-style: italic; font-weight: 700; display: flex; align-items: baseline; gap: 8px; }
+.vcount b { font-size: 56px; line-height: 1; }
+.vcount span { color: var(--ice-3); font-size: 20px; }
+.vcount i { font-style: normal; font-weight: 600; font-size: 13px; letter-spacing: 0.2em; color: var(--ice-3); margin-left: 10px; }
+
+.vnav { right: clamp(48px, 5vw, 72px); bottom: 24px; display: flex; gap: 8px; }
+.vnav button { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--line-strong); background: rgba(5, 6, 15, 0.6); transition: background 0.2s, border-color 0.2s, opacity 0.2s; }
+.vnav button:hover { background: var(--magenta); border-color: var(--magenta); }
+.vnav button:disabled { opacity: 0.3; pointer-events: none; }
+.vnav svg { width: 16px; height: 16px; }
+.vhint { left: 50%; bottom: 20px; transform: translateX(-50%); font-family: var(--f-display); letter-spacing: 0.3em; font-size: 12px; color: var(--ice-3); transition: opacity 0.4s; }
+.vhint.is-gone { opacity: 0; }
 
 @media (max-width: 860px) {
-  .v-inner { grid-template-columns: 1fr; gap: 16px; padding: 0 48px 0 20px; align-content: center; }
-  .v-inner { padding-bottom: 64px; }
-  .v-art { order: -1; height: 36vh; }
-  .v-sum { -webkit-line-clamp: 3; font-size: 13px; }
-  .v-tags, .v-title { display: none; }
-  .v-meta { margin: 10px 0; }
-  .v-dots { right: 12px; gap: 8px; }
-  .v-dot::after { display: none; }
-  .v-counter { left: 16px; bottom: 16px; }
-  .v-counter b { font-size: 22px; }
-  .v-hint { display: none; }
+  .vslide__in { grid-template-columns: 1fr; grid-template-rows: 1.05fr 1fr; gap: 8px; padding-bottom: 86px; }
+  .vslide.is-flip .vslide__stage { order: 0; }
+  .vslide__stage { max-height: none; min-height: 0; }
+  .vinfo { align-content: start; gap: 10px; max-width: none; justify-self: stretch !important; }
+  .vinfo__en { font-size: clamp(44px, 14vw, 72px); }
+  .vinfo__sum { -webkit-line-clamp: 2; }
+  .vdots { display: none; }
+  .vcount b { font-size: 38px; }
+  .vhint { display: none; }
+  .vnav { right: 14px; }
 }
-@media (prefers-reduced-motion: reduce) { .v-wrap { scroll-behavior: auto; } .v-text, .v-art { transform: none; opacity: 1; transition: none; } }
+@media (max-height: 680px) and (min-width: 861px) { .vinfo__sum { -webkit-line-clamp: 2; } .vinfo { gap: 10px; } }

@@ -1,32 +1,61 @@
-/* characters.js — 캐릭터 목록 (길드/랭크/검색 필터) */
+/* ==========================================================================
+   C0SM0S — characters.js  (characters.html)
+   길드 칩 · 검색 · 등급 필터 · 정렬
+   ========================================================================== */
 (function () {
-  const SV = window.SV, $ = id => document.getElementById(id);
-  const state = { guild: 'all', rank: 'all', q: '' };
-  const ranks = ['SSS', 'SS', 'S', 'B'];
+  'use strict';
+  const { $, $$, esc, data: D, charCard, signalCard, guildOf } = window.UI;
 
-  $('cnt').textContent = SV.characters.length;
-  $('fGuild').innerHTML = `<button class="chip on" data-k="guild" data-v="all">ALL</button>` +
-    SV.guilds.map(g => `<button class="chip" data-guild="${g.id}" data-k="guild" data-v="${g.id}">${g.en}</button>`).join('');
-  $('fRank').innerHTML = `<button class="chip on" data-k="rank" data-v="all">RANK ALL</button>` +
-    ranks.map(r => `<button class="chip" data-k="rank" data-v="${r}">${r}</button>`).join('');
+  const grid = $('#cgrid');
+  if (!grid) return;
 
-  function render() {
-    const q = state.q.trim().toLowerCase();
-    const list = SV.characters.filter(c =>
-      (state.guild === 'all' || c.guild === state.guild) &&
-      (state.rank === 'all' || c.rank === state.rank) &&
-      (!q || c.name.toLowerCase().includes(q) || c.en.toLowerCase().includes(q)));
-    const showSlots = state.guild === 'all' && state.rank === 'all' && !q;
-    $('grid').innerHTML = list.map(c => SV.charCard(c)).join('') + (showSlots ? SV.slotCard('SIGNAL WAITING') + SV.slotCard('SIGNAL WAITING') : '');
-    $('empty').hidden = list.length > 0;
+  const chips = $('#gchips'), q = $('#q'), rankSel = $('#rank'), sortSel = $('#sort'), count = $('#ccount'), empty = $('#cempty');
+  const state = { guild: 'all', q: '', rank: 'all', sort: 'default' };
+  const rankOrder = D.ranks.map((r) => r.id);
+
+  /* 길드 칩 */
+  chips.innerHTML =
+    `<button type="button" class="chip is-active" data-g="all">ALL <small>${D.characters.length}</small></button>` +
+    D.guilds
+      .map((g) => `<button type="button" class="chip" data-g="${esc(g.id)}" data-accent="${esc(g.accent)}">${esc(g.en)} <small>${D.characters.filter((c) => c.guild === g.id).length}</small></button>`)
+      .join('');
+
+  /* 등급 필터는 실제 존재하는 등급만 */
+  const ranks = [...new Set(D.characters.map((c) => c.rank))].sort((a, b) => rankOrder.indexOf(a) - rankOrder.indexOf(b));
+  rankSel.innerHTML = '<option value="all">등급 전체</option>' + ranks.map((r) => `<option value="${esc(r)}">${esc(r)}급</option>`).join('');
+
+  function apply() {
+    const v = state.q.toLowerCase();
+    let rows = D.characters.filter((c) => {
+      if (state.guild !== 'all' && c.guild !== state.guild) return false;
+      if (state.rank !== 'all' && c.rank !== state.rank) return false;
+      if (v && ![c.name, c.en, c.tagline, (c.tags || []).join(' ')].join(' ').toLowerCase().includes(v)) return false;
+      return true;
+    });
+    if (state.sort === 'name') rows = rows.slice().sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+    if (state.sort === 'rank') rows = rows.slice().sort((a, b) => rankOrder.indexOf(a.rank) - rankOrder.indexOf(b.rank));
+    if (state.sort === 'open') rows = rows.slice().sort((a, b) => (b.status === 'detail') - (a.status === 'detail'));
+
+    const filtered = state.guild !== 'all' || state.rank !== 'all' || v;
+    grid.innerHTML = rows.map(charCard).join('') + (filtered ? '' : signalCard('NEW SIGNAL', '12명이 전부가 아니에요'));
+    empty.classList.toggle('is-on', rows.length === 0);
+    count.innerHTML = `<b>${rows.length}</b> / ${D.characters.length} CHARACTERS`;
   }
 
-  document.querySelector('.filters').addEventListener('click', e => {
-    const b = e.target.closest('.chip'); if (!b) return;
-    state[b.dataset.k] = b.dataset.v;
-    SV.qsa(`.chip[data-k="${b.dataset.k}"]`).forEach(x => x.classList.toggle('on', x === b));
-    render();
+  chips.addEventListener('click', (e) => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    state.guild = b.dataset.g;
+    $$('.chip', chips).forEach((x) => x.classList.toggle('is-active', x === b));
+    apply();
   });
-  $('q').addEventListener('input', e => { state.q = e.target.value; render(); });
-  render();
+  q.addEventListener('input', () => { state.q = q.value.trim(); apply(); });
+  rankSel.addEventListener('change', () => { state.rank = rankSel.value; apply(); });
+  sortSel.addEventListener('change', () => { state.sort = sortSel.value; apply(); });
+
+  /* 하단 '새 신호' 영역 */
+  const sg = $('#signalsGrid');
+  if (sg) sg.innerHTML = [1, 2, 3, 4].map(() => signalCard('NEW SIGNAL', '아직 도착하지 않은 신호')).join('');
+
+  apply();
 })();
