@@ -83,7 +83,7 @@
           <p class="cp-sum">${E(c.summary)}</p>
           <div class="btn-row"><a class="btn" href="viewer.html?id=${c.id}">VIEWER</a><a class="btn" href="gallery.html?c=${c.id}">GALLERY</a></div>
         </div>
-        <div class="cp-art"><button id="zoom" aria-label="일러스트 확대">${SV.ph(SV.p.full(c.id), c.en + ' ILLUST', { ar: '3/4', guild: c.guild, eager: true })}<span class="zoom">⤢ ZOOM</span></button></div>
+        <div class="cp-art"><button id="zoom" aria-label="일러스트 확대">${SV.ph(SV.p.full(c.id), c.en + ' ILLUST', { cls: 'cutout', guild: c.guild, eager: true })}<span class="zoom">⤢ ZOOM</span></button></div>
       </div>
     </section>
     <nav class="anchor-nav" id="anchors"><div class="container">${secs.map(s => `<a href="#${s[0]}">${s[1]}</a>`).join('')}</div></nav>
@@ -91,7 +91,7 @@
     <div class="container"><div class="pager">${pg(prev, 'prev', '← PREV')}${pg(next, 'next', 'NEXT →')}</div></div>`;
 
   /* ---- 이벤트 ---- */
-  const imgs = [{ src: SV.p.full(c.id), title: `${c.en} / ${c.name}`, ar: '3/4' }].concat(exprs.map(x => ({ src: SV.p.expr(c.id, x.k), title: `${c.name} — ${x.label}`, ar: '1/1' })));
+  const imgs = [{ src: SV.p.full(c.id), title: `${c.en} / ${c.name}`, cut: true }].concat(exprs.map(x => ({ src: SV.p.expr(c.id, x.k), title: `${c.name} — ${x.label}`, ar: '1/1' })));
   document.getElementById('zoom').addEventListener('click', () => SV.lightbox.open(imgs, 0));
   SV.qsa('.expr', app).forEach(b => b.addEventListener('click', () => SV.lightbox.open(imgs, +b.dataset.i + 1)));
 

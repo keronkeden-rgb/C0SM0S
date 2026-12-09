@@ -15,12 +15,16 @@
   SV.param = k => new URLSearchParams(location.search).get(k);
 
   /* ---------- 이미지 경로 (이미지는 있다고 가정) ---------- */
+  // ★ 임시 테스트 이미지. 실제 전신 일러스트를 넣을 때는 이 줄을 지우거나 ''(빈 문자열)로 바꾸세요.
+  SV.testFull = 'https://throneofthegods.neocities.org/splash/backNo/Riyo.png';
+
   SV.p = {
     kv: 'assets/img/main/kv.webp',
     guildCover: id => `assets/img/guilds/${id}/cover.webp`,
     guildEmblem: id => `assets/img/guilds/${id}/emblem.webp`,
     portrait: id => `assets/img/characters/${id}/portrait.webp`, // 3:4 썸네일
-    full: id => `assets/img/characters/${id}/full.webp`,         // 3:4~2:3 전신/메인 일러스트
+    // 전신 일러스트 = 배경 투명 PNG/WEBP 전제. 임시 테스트 이미지가 켜져 있으면 모든 캐릭터에 그 이미지를 씁니다.
+    full: id => SV.testFull || `assets/img/characters/${id}/full.webp`,
     banner: id => `assets/img/characters/${id}/banner.webp`,     // 16:9 배너
     expr: (id, k) => `assets/img/characters/${id}/expr_${k}.webp`
   };
@@ -60,7 +64,7 @@
     ['index.html', 'home', 'HOME', '홈'],
     ['world.html', 'world', 'WORLD', '세계관'],
     ['guilds.html', 'guilds', 'GUILD', '길드'],
-    ['characters.html', 'characters', 'CHARACTER', '캐릭터'],
+    ['viewer.html', 'characters', 'CHARACTER', '캐릭터'],
     ['gallery.html', 'gallery', 'GALLERY', '갤러리']
   ];
   function buildChrome() {
@@ -159,7 +163,9 @@
     },
     show() {
       const it = LB.items[LB.i];
-      SV.qs('.lb-stage', LB.el).innerHTML = SV.ph(it.src, it.title, { ar: it.ar || '3/4', cls: 'lb-ph', eager: true });
+      SV.qs('.lb-stage', LB.el).innerHTML = it.cut
+        ? SV.ph(it.src, it.title, { cls: 'cutout lb-cut', eager: true })
+        : SV.ph(it.src, it.title, { ar: it.ar || '3/4', cls: 'lb-ph', eager: true });
       SV.qs('.lb-cap', LB.el).textContent = it.title + (LB.items.length > 1 ? `  (${LB.i + 1} / ${LB.items.length})` : '');
       LB.el.classList.toggle('single', LB.items.length < 2);
     },

@@ -86,3 +86,5 @@ body.nav-open .burger span:nth-child(3) { transform: translateY(-7.5px) rotate(-
 .lb-nav:hover { color: #fff; }
 .lb-nav.prev { left: 8px; } .lb-nav.next { right: 8px; }
 .lightbox.single .lb-nav { display: none; }
+
+.lb-stage .lb-cut { height: 80vh; min-width: 0; }

@@ -22,7 +22,7 @@ id: tenki, lipday, midsummer, polanight, ostara, polaris, pollux, vega, sirius, 
 | 파일 | 용도 | 비율 |
 |---|---|---|
 | `portrait.webp` | 카드 썸네일 | 3:4 |
-| `full.webp` | 개인 페이지 / 뷰어 메인 일러스트 | 3:4 |
+| `full.webp` | 개인 페이지 / 뷰어용 **배경 투명 전신 일러스트** (틀 없이 이미지만 표시). png도 가능, 확장자를 쓰는 경우 `js/common.js`의 `SV.p.full` 수정 | 세로로 긴 전신 |
 | `banner.webp` | 배경용 가로 이미지 | 16:9 |
 | `detail.webp` | 외형 섹션 디테일 컷 | 4:3 |
 | `expr_{key}.webp` | 표정 (텐키: default, annoyed, smug, eating) | 1:1 |
@@ -35,3 +35,7 @@ id: tenki, lipday, midsummer, polanight, ostara, polaris, pollux, vega, sirius, 
 캐릭터, 길드, 갤러리, 공지는 모두 `js/data.js` 한 곳에서 관리합니다.
 새 캐릭터는 `characters` 배열에 한 블록을 추가하면 목록, 뷰어, 개인 페이지, 길드 페이지에 모두 반영됩니다.
 `detail: 'draft'`로 두면 "상세 설정 제작 중" 표시가 붙고, 빈 항목(`looks`, `traits`, `ability` 등)은 해당 섹션이 자동으로 생략됩니다.
+
+## 임시 테스트 이미지
+`js/common.js` 상단의 `SV.testFull`에 임시 전신 이미지 주소가 들어 있어, 모든 캐릭터가 이 이미지를 씁니다.
+실제 일러스트를 넣을 때는 그 줄을 지우거나 `''`로 바꾸면 `img/characters/{id}/full.webp`를 쓰기 시작합니다.

@@ -63,3 +63,10 @@ a.panel:hover::before, a.panel:hover::after, .panel.hoverable:hover::before, .pa
 /* 잠금 / 준비 중 */
 .construct { border: 1px dashed var(--line-strong); padding: 28px; text-align: center; color: var(--muted); font-size: 13px; background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(127,147,255,.04) 10px 20px); }
 .construct b { display: block; font-family: var(--font-d); letter-spacing: .3em; color: var(--gold); font-size: 12px; margin-bottom: 6px; }
+
+/* ---------- 컷아웃: 배경 투명 전신 일러스트 (네모 틀 없음) ---------- */
+.ph.cutout { background: none; overflow: visible; width: auto; height: 100%; display: flex; justify-content: center; align-items: flex-end; border: 0; box-shadow: none; }
+.ph.cutout::before { display: none; }
+.ph.cutout img { width: auto; height: 100%; max-width: 100%; object-fit: contain; filter: drop-shadow(0 18px 38px color-mix(in srgb, var(--c, var(--blue)) 42%, transparent)); }
+/* 이미지가 아직 없을 때만 보이는 자리 표시 (이미지가 로드되면 사라짐) */
+.ph.cutout:not(.is-loaded) { min-width: min(280px, 70vw); aspect-ratio: 2 / 5; border: 1px dashed var(--line-strong); }

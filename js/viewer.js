@@ -20,13 +20,13 @@
           <div class="v-tags tags">${c.tags.map(t => `<span class="tag">${SV.esc(t)}</span>`).join('')}</div>
           <a class="btn" href="character.html?id=${c.id}">PROFILE</a>
         </div>
-        <div class="v-art"><button class="ph-btn" data-id="${c.id}" aria-label="${c.name} 일러스트 확대">${SV.ph(SV.p.full(c.id), c.en + ' ILLUST', { ar: '3/4', guild: c.guild, eager: c.no <= 2 })}</button></div>
+        <div class="v-art"><button class="ph-btn" data-id="${c.id}" aria-label="${c.name} 일러스트 확대">${SV.ph(SV.p.full(c.id), c.en + ' ILLUST', { cls: 'cutout', guild: c.guild, eager: c.no <= 2 })}</button></div>
       </div></section>`;
   }).join('') + `<section class="v-slide v-last" id="c-next" data-guild="">
       <div class="v-text" style="text-align:center;max-width:560px;margin:0 auto">
         <div class="plus">+</div><div class="lead-en">TO BE<br>CONTINUED</div>
         <p>캐릭터는 12명이 전부가 아닙니다.<br>새로운 인물이 합류할 때까지 신호를 기다려 주세요.</p>
-        <div class="btn-row"><a class="btn" href="characters.html">CHARACTER LIST</a><a class="btn" href="#c-${list[0].id}" data-top>BACK TO TOP</a></div>
+        <div class="btn-row"><a class="btn pink" href="characters.html">전체보기</a><a class="btn" href="#c-${list[0].id}" data-top>BACK TO TOP</a></div>
       </div></section>`;
 
   dots.innerHTML = list.map(c => `<button class="v-dot" data-guild="${c.guild}" data-go="c-${c.id}" data-name="${c.en}" aria-label="${c.name}"></button>`).join('') +
@@ -74,7 +74,7 @@
   wrap.addEventListener('click', e => {
     const b = e.target.closest('.ph-btn'); if (!b) return;
     const c = SV.char(b.dataset.id);
-    SV.lightbox.open([{ src: SV.p.full(c.id), title: c.en + ' / ' + c.name, ar: '3/4' }], 0);
+    SV.lightbox.open([{ src: SV.p.full(c.id), title: c.en + ' / ' + c.name, cut: true }], 0);
   });
 
   // ?id=tenki 로 진입하면 해당 캐릭터부터

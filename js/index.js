@@ -13,9 +13,8 @@
   const menus = [
     ['world.html', '01', 'WORLD', '세계관과 용어, 랭크 체계를 소개합니다.'],
     ['guilds.html', '02', 'GUILD', '세 개의 길드와 소속 센티넬을 살펴봅니다.'],
-    ['characters.html', '03', 'CHARACTER', '캐릭터 목록과 개인 프로필 페이지.'],
-    ['viewer.html', '04', 'VIEWER', '한 명씩 스크롤하며 일러스트로 만나보세요.'],
-    ['gallery.html', '05', 'GALLERY', '일러스트, 표정, 셀카, 풍경, 소품 모음.']
+    ['viewer.html', '03', 'CHARACTER', '한 명씩 넘겨보며 만나는 캐릭터. 전체보기도 가능.'],
+    ['gallery.html', '04', 'GALLERY', '일러스트, 표정, 셀카, 풍경, 소품 모음.']
   ];
   $('menuGrid').innerHTML = menus.map(m =>
     `<a class="panel menu-card hoverable reveal" href="${m[0]}"><div class="mc-no">${m[1]}</div><h3>${m[2]}</h3><p>${m[3]}</p><span class="arrow">›</span></a>`).join('');
