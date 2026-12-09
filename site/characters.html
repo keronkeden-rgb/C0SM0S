@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CHARACTER | C0SM0S</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Oxanium:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/characters.css">
+</head>
+<body data-page="characters">
+  <header id="site-header"></header>
+  <main>
+    <section class="container page-hero">
+      <p class="crumb en">HOME / <b>CHARACTER</b></p>
+      <h1>CHARACTER<small>캐릭터</small></h1>
+      <p class="lead">세계에서 살아가는 인물들. 카드를 눌러 개인 페이지로, 또는 뷰어에서 한 명씩 넘겨보세요.</p>
+    </section>
+
+    <div class="container">
+      <div class="counter-bar panel">
+        <div class="cb-count"><span class="en">REGISTERED</span><b id="cnt">12</b><span class="en">/ ???</span></div>
+        <p class="cb-note">※ 현재 공개된 인물은 일부입니다. 새로운 캐릭터가 계속 추가될 예정입니다.</p>
+        <a class="btn small pink" href="viewer.html">VIEWER</a>
+      </div>
+
+      <div class="filters">
+        <div class="f-group" id="fGuild"></div>
+        <div class="f-group" id="fRank"></div>
+        <label class="f-search"><span class="sr">검색</span><input id="q" type="search" placeholder="이름 검색"></label>
+      </div>
+
+      <div class="char-grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>조건에 맞는 캐릭터가 없습니다.</p>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/characters.js"></script>
+</body>
+</html>

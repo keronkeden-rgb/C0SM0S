@@ -1,0 +1,18 @@
+/* characters.css */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.counter-bar { display: flex; align-items: center; gap: 24px; padding: 16px 24px; margin: 28px 0 24px; flex-wrap: wrap; }
+.cb-count { display: flex; align-items: baseline; gap: 10px; }
+.cb-count .en { font-size: 11px; color: var(--muted); letter-spacing: .24em; }
+.cb-count b { font-family: var(--font-d); font-size: 40px; line-height: 1; color: var(--blue); }
+.cb-note { flex: 1; min-width: 220px; font-size: 12.5px; color: var(--gold); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-bottom: 28px; }
+.f-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--font-d); font-size: 12px; letter-spacing: .14em; padding: 6px 14px; border: 1px solid var(--line); color: var(--muted); transition: .25s; }
+.chip:hover { color: var(--text); border-color: var(--line-strong); }
+.chip.on { color: #fff; border-color: var(--c, var(--blue)); background: color-mix(in srgb, var(--c, var(--blue)) 22%, transparent); }
+.f-search { margin-left: auto; }
+.f-search input { background: var(--surface); border: 1px solid var(--line); color: var(--text); padding: 7px 14px; font: inherit; font-size: 13px; width: 200px; }
+.f-search input:focus { outline: 0; border-color: var(--blue); }
+.empty { text-align: center; color: var(--muted); padding: 60px 0; }
+@media (max-width: 640px) { .f-search { margin-left: 0; width: 100%; } .f-search input { width: 100%; } .char-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } .cc-name { font-size: 16px; } }

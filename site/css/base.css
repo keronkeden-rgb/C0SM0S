@@ -1,0 +1,76 @@
+/* =========================================================
+   base.css — 토큰 / 리셋 / 타이포
+   메인 3색: 미드나이트 네이비 · 스타라이트 화이트 · 라벤더 블루
+   포인트 2색: 마젠타 · 골드
+   ========================================================= */
+:root {
+  --bg: #070b18;
+  --bg2: #0d1328;
+  --surface: rgba(16, 24, 50, .62);
+  --surface-2: rgba(24, 34, 68, .7);
+  --line: rgba(150, 168, 255, .2);
+  --line-strong: rgba(150, 168, 255, .42);
+
+  --text: #e9edff;
+  --muted: #8f9bc4;
+  --blue: #7f93ff;       /* 메인 포인트 (라벤더 블루) */
+  --blue-d: #4b5fd6;
+  --magenta: #ff4fa8;    /* 포인트 1 */
+  --gold: #f2c46d;       /* 포인트 2 */
+
+  --font-d: 'Oxanium', 'Noto Sans KR', sans-serif;
+  --font-b: 'Noto Sans KR', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --header-h: 64px;
+  --maxw: 1200px;
+  --ease: cubic-bezier(.22, .7, .2, 1);
+}
+
+[data-guild="maybon"] { --c: var(--gold); }
+[data-guild="spica"]  { --c: var(--blue); }
+[data-guild="seiros"] { --c: var(--magenta); }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-b);
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 600px at 85% -10%, rgba(127, 147, 255, .16), transparent 60%),
+    radial-gradient(700px 500px at -10% 40%, rgba(255, 79, 168, .07), transparent 60%),
+    radial-gradient(800px 600px at 60% 110%, rgba(75, 95, 214, .14), transparent 60%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding-top: var(--header-h);
+}
+body.no-scroll { overflow: hidden; }
+#starfield { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+::selection { background: rgba(127, 147, 255, .4); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #26305c; border-radius: 4px; }
+
+.container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+.en { font-family: var(--font-d); letter-spacing: .08em; }
+.muted { color: var(--muted); }
+
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+@media (max-width: 640px) { .container { padding: 0 16px; } body { font-size: 14.5px; } }

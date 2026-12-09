@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C0SM0S | 세계관 소개</title>
+  <meta name="description" content="C0SM0S - 센티넬 버스 AI 채팅 세계관 소개 사이트">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Oxanium:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body data-page="home">
+  <header id="site-header"></header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-orbit" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+      <div class="container hero-inner">
+        <p class="hero-eyebrow en">AI CHAT WORLD GUIDE</p>
+        <h1 class="hero-title">C<span>0</span>SM<span>0</span>S</h1>
+        <p class="hero-catch" id="heroCatch"></p>
+        <div class="btn-row">
+          <a class="btn primary" href="world.html">WORLD</a>
+          <a class="btn" href="viewer.html">CHARACTER VIEWER</a>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#news" aria-label="아래로"><span>SCROLL</span><i></i></a>
+    </section>
+
+    <!-- NEWS -->
+    <section class="section" id="news">
+      <div class="container">
+        <div id="newsHead"></div>
+        <ul class="news-list panel reveal" id="newsList"></ul>
+      </div>
+    </section>
+
+    <!-- CONTENTS -->
+    <section class="section">
+      <div class="container">
+        <div id="contentsHead"></div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- GUILD -->
+    <section class="section">
+      <div class="container">
+        <div id="guildHead"></div>
+        <div class="guild-cards" id="guildCards"></div>
+      </div>
+    </section>
+
+    <!-- CHARACTER -->
+    <section class="section">
+      <div class="container">
+        <div id="charHead"></div>
+        <div class="char-rail" id="charRail"></div>
+        <p class="rail-note reveal">※ 캐릭터는 12명이 전부가 아닙니다. 새로운 신호가 계속 수신되고 있습니다.</p>
+        <div class="btn-row" style="margin-top:28px">
+          <a class="btn" href="characters.html">CHARACTER LIST</a>
+          <a class="btn pink" href="viewer.html">VIEWER</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section">
+      <div class="container">
+        <div id="galleryHead"></div>
+        <div class="gal-strip" id="galStrip"></div>
+        <div class="btn-row" style="margin-top:28px"><a class="btn" href="gallery.html">ALL GALLERY</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

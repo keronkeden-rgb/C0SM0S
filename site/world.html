@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WORLD | C0SM0S</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Oxanium:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/world.css">
+</head>
+<body data-page="world">
+  <header id="site-header"></header>
+  <main>
+    <section class="container page-hero">
+      <p class="crumb en">HOME / <b>WORLD</b></p>
+      <h1>WORLD<small>세계관</small></h1>
+      <p class="lead">뿔을 가진 자들, 센티넬이 살아가는 세계. 아직 설정은 확장 중이며, 이 페이지는 계속 갱신됩니다.</p>
+    </section>
+
+    <!-- 소개 -->
+    <section class="section">
+      <div class="container intro-grid">
+        <div class="reveal">
+          <div id="h1"></div>
+          <p class="body-text">이 세계에서는 어느 날 뿔이 발현된 사람들을 <b>센티넬</b>이라 부릅니다. 뿔은 몸에 닿지 않고 머리 위에 떠 있으며, 마력이 형상화된 것입니다. 센티넬은 이 뿔을 무기로 바꾸어 마물과 맞섭니다.</p>
+          <p class="body-text">센티넬은 반드시 <b>길드</b>에 소속되어야 하고, 능력에 따라 <b>랭크</b>가 매겨집니다. 이 사이트는 그 세계에서 살아가는 인물들을 소개하는 안내서입니다.</p>
+          <div class="construct" style="margin-top:20px"><b>NOTICE</b>가이드를 포함한 세부 설정은 정리 중입니다.</div>
+        </div>
+        <div class="reveal" id="worldImg"></div>
+      </div>
+    </section>
+
+    <!-- 용어 -->
+    <section class="section">
+      <div class="container">
+        <div id="h2"></div>
+        <div class="term-grid">
+          <article class="panel term reveal"><span class="t-en">SENTINEL</span><h3>센티넬</h3><p>뿔이 발현된 각성자. 각성 시기와 방식은 사람마다 다르다.</p></article>
+          <article class="panel term reveal"><span class="t-en">HORN</span><h3>뿔</h3><p>마력이 형상화된 것. 한 사람당 두 개가 기본이며, 무기로 바꾸어 쓴다. 부서지면 능력을 쓸 수 없고, 뿔은 원래 주인의 이름으로 불린다.</p></article>
+          <article class="panel term reveal"><span class="t-en">GUILD</span><h3>길드</h3><p>센티넬은 길드에 소속되는 것이 필수. 작은 길드는 일이 많고 대형 길드는 자유롭다는 인식이 있다.</p></article>
+          <article class="panel term reveal"><span class="t-en">MONSTER</span><h3>마물</h3><p>센티넬이 사냥하는 대상. 마물에서 나오는 마력석은 다양하게 쓰인다.</p></article>
+          <article class="panel term reveal"><span class="t-en">DUNGEON</span><h3>던전</h3><p>마물이 모이는 장소. 의뢰와 레이드를 통해 공략한다.</p></article>
+          <article class="panel term reveal"><span class="t-en">ASSOCIATION</span><h3>협회</h3><p>센티넬의 랭크 측정과 공식 보고를 맡는 기관.</p></article>
+          <article class="panel term reveal pending"><span class="t-en">GUIDE</span><h3>가이드</h3><p>설정 준비 중.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 랭크 -->
+    <section class="section">
+      <div class="container">
+        <div id="h3"></div>
+        <div class="rank-list" id="rankList"></div>
+      </div>
+    </section>
+
+    <!-- 길드 -->
+    <section class="section">
+      <div class="container">
+        <div id="h4"></div>
+        <div class="wg-list" id="wgList"></div>
+        <div class="btn-row" style="margin-top:28px"><a class="btn" href="guilds.html">GUILD</a><a class="btn" href="characters.html">CHARACTER</a></div>
+      </div>
+    </section>
+
+    <!-- 장소 -->
+    <section class="section">
+      <div class="container">
+        <div id="h5"></div>
+        <div class="place-grid">
+          <article class="panel place reveal"><div id="pl1"></div><div class="pl-body"><span class="t-en">CITY</span><h3>아르벨 시</h3><p>센티넬들이 많이 거주하는 도시.</p></div></article>
+          <article class="panel place reveal"><div id="pl2"></div><div class="pl-body"><span class="t-en">DUNGEON</span><h3>던전 입구</h3><p>의뢰와 레이드의 출발점.</p></div></article>
+          <article class="panel place reveal pending"><div class="ph-empty">+</div><div class="pl-body"><span class="t-en">COMING</span><h3>???</h3><p>새로운 장소가 추가될 예정입니다.</p></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/world.js"></script>
+</body>
+</html>

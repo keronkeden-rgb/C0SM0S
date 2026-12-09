@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GALLERY | C0SM0S</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Oxanium:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/gallery.css">
+</head>
+<body data-page="gallery">
+  <header id="site-header"></header>
+  <main>
+    <section class="container page-hero">
+      <p class="crumb en">HOME / <b>GALLERY</b></p>
+      <h1>GALLERY<small>갤러리</small></h1>
+      <p class="lead">일러스트, 표정, 셀카, 풍경, 소품. 이미지를 눌러 크게 볼 수 있습니다.</p>
+    </section>
+    <div class="container">
+      <div class="filters">
+        <div class="f-group" id="fType"></div>
+        <div class="f-group" id="fChar"></div>
+        <span class="g-count en" id="gCount"></span>
+      </div>
+      <div class="masonry" id="masonry"></div>
+      <p class="empty" id="empty" hidden>해당하는 이미지가 없습니다.</p>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

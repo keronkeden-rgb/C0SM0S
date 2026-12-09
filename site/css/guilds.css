@@ -1,0 +1,33 @@
+/* guilds.css */
+.guild-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); margin: 28px 0 36px; background: var(--surface); position: sticky; top: calc(var(--header-h) + 8px); z-index: 20; backdrop-filter: blur(10px); }
+.g-tab { padding: 14px 8px; text-align: center; position: relative; transition: background .3s; border-right: 1px solid var(--line); }
+.g-tab:last-child { border: 0; }
+.g-tab .en { display: block; font-family: var(--font-d); font-weight: 700; letter-spacing: .2em; font-size: 15px; color: var(--muted); transition: color .3s; }
+.g-tab .ko { font-size: 11px; color: var(--muted); }
+.g-tab::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--c); transform: scaleX(0); transition: transform .4s var(--ease); }
+.g-tab.on { background: color-mix(in srgb, var(--c) 10%, transparent); }
+.g-tab.on .en { color: var(--c); }
+.g-tab.on::after { transform: scaleX(1); }
+.g-tab:hover .en { color: var(--text); }
+
+.gp-hero { position: relative; overflow: hidden; border: 1px solid var(--line); animation: fadeUp .6s var(--ease); }
+.gp-hero .ph { aspect-ratio: 21/9; }
+.gp-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,11,24,.9), rgba(7,11,24,.2) 70%); }
+.gp-info { position: absolute; left: 0; bottom: 0; z-index: 2; padding: 28px 32px; max-width: 560px; }
+.gp-emblem { width: 64px; margin-bottom: 14px; }
+.gp-emblem .ph { aspect-ratio: 1/1; border: 1px solid var(--c); }
+.gp-en { font-family: var(--font-d); font-weight: 700; font-size: clamp(32px, 6vw, 60px); letter-spacing: .16em; line-height: 1; color: var(--c); }
+.gp-name { font-size: 14px; color: var(--muted); margin: 6px 0 10px; }
+.gp-tag { font-size: 16px; font-weight: 500; }
+.gp-desc { max-width: 720px; margin: 28px 0 8px; color: #c3ccee; }
+.gp-facts { display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 10px 0 40px; font-size: 13px; color: var(--muted); }
+.gp-facts b { color: var(--c); font-family: var(--font-d); letter-spacing: .12em; margin-right: 8px; font-weight: 600; }
+.gp-sub { font-family: var(--font-d); letter-spacing: .26em; font-size: 13px; margin-bottom: 18px; display: flex; align-items: center; gap: 14px; }
+.gp-sub::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.master-badge { position: absolute; left: 10px; bottom: 10px; z-index: 4; font-family: var(--font-d); font-size: 10px; letter-spacing: .2em; padding: 3px 8px; background: var(--c); color: #0a0d1c; font-weight: 700; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } }
+@media (max-width: 640px) {
+  .gp-hero .ph { aspect-ratio: 4/3; }
+  .gp-info { padding: 18px; }
+  .g-tab .en { font-size: 12px; letter-spacing: .12em; }
+}
